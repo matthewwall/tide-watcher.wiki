@@ -16,9 +16,19 @@ VHSLR Block Diagram<br/>
 
 ## Site photos
 
-![location-map](https://user-images.githubusercontent.com/6115213/161764813-9e4ce27a-9ec0-4b90-a2b5-c94c55ab5a46.png)
-
-![From the Front](https://user-images.githubusercontent.com/6115213/161764436-690fb4c3-4583-4889-bdba-2d6912547a04.jpeg)
-
-![From behind](https://user-images.githubusercontent.com/6115213/161764372-6daf844f-6526-4cc5-b476-d08b73a15438.jpeg)
-
+<table>
+<tr>
+<td>
+<a href="https://user-images.githubusercontent.com/6115213/161764813-9e4ce27a-9ec0-4b90-a2b5-c94c55ab5a46.png"><img src="https://user-images.githubusercontent.com/6115213/161764813-9e4ce27a-9ec0-4b90-a2b5-c94c55ab5a46.png" width="200"/></a><br/>
+location map<br/>
+</td>
+<td>
+<a href="https://user-images.githubusercontent.com/6115213/161764436-690fb4c3-4583-4889-bdba-2d6912547a04.jpeg"><img src="https://user-images.githubusercontent.com/6115213/161764436-690fb4c3-4583-4889-bdba-2d6912547a04.jpeg" width="200"/></a><br/>
+location map<br/>
+</td>
+<td>
+<a href="https://user-images.githubusercontent.com/6115213/161764372-6daf844f-6526-4cc5-b476-d08b73a15438.jpeg"><img src="https://user-images.githubusercontent.com/6115213/161764372-6daf844f-6526-4cc5-b476-d08b73a15438.jpeg" width="200"/></a><br/>
+location map<br/>
+</td>
+</tr>
+</table>
