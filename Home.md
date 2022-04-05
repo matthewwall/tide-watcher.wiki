@@ -4,4 +4,7 @@ The Vinalhaven Weather/Tide station will be installed at the ferry dock in Carve
 
 ## Architecture
 
+[vh-slr-block-diagram-220308.pdf](https://github.com/matthewwall/vh-station/files/8418411/vh-slr-block-diagram-220308.pdf)
+
+
 ## Site photos
