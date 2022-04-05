@@ -16,7 +16,7 @@ VHSLR Block Diagram<br/>
 
 ## Site photos
 
-[Location map for DOT.pdf](https://github.com/matthewwall/vh-station/files/8418473/Location.map.for.DOT.pdf)
+![location-map](https://user-images.githubusercontent.com/6115213/161764813-9e4ce27a-9ec0-4b90-a2b5-c94c55ab5a46.png)
 
 ![From the Front](https://user-images.githubusercontent.com/6115213/161764436-690fb4c3-4583-4889-bdba-2d6912547a04.jpeg)
 
