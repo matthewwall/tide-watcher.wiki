@@ -156,8 +156,47 @@ sudo systemctl start nginx
 
 ## influxdb
 ```
+# download and install
 cd /tmp
 wget https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10-static_linux_amd64.tar.gz
-sudo tar xfz /tmp/influxdb-1.8.10-static_linux_amd64.tar.gz -C /opt
+sudo tar xvfz /tmp/influxdb-1.8.10-static_linux_amd64.tar.gz -C /opt
 sudo ln -s influxdb-1.8.10-1 /opt/influxdb
+
+# create user and set permissions
+sudo useradd --system influxdb
+sudo mkdir /etc/influxdb
+sudo mkdir /var/lib/influxdb
+sudo mkdir /var/lib/influxdb/data
+sudo mkdir /var/lib/influxdb/wal
+sudo mkdir /var/lib/influxdb/meta
+sudo chown -R influxdb.influxdb /var/lib/influxdb
+sudo mkdir /var/log/influxdb
+sudo chown -R influxdb.influxdb /var/log/influxdb
+
+# prepare the config file
+sudo cp /opt/influxdb/influxdb.conf /etc/influxdb/influxdb.conf-orig
+sudo cp /etc/influxdb/influxdb.conf-orig /etc/influxdb/influxdb.conf
+
+# keep data in separate storage area
+sudo mv /var/lib/influxdb /data
+sudo ln -s /data/influxdb /var/lib/influxdb
+
+# do the local configuration
+EDIT /etc/influxdb/influxdb.conf
+
+# ensure logging to separate area
+INSTALL /etc/rsyslog.d/influxdb.conf
+
+# enable log rotation
+INSTALL /etc/logrotate.d/influxdb
+
+# start up - systemd
+INSTALL /etc/systemd/system/influxdb.service
+sudo systemctl daemon-reload
+sudo systemctl enable influxdb
+sudo systemctl start influxdb
+
+# make reverse proxy
+INSTALL /etc/nginx/sub.d/influx.sub
+sudo systemctl restart nginx
 ```
