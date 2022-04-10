@@ -154,6 +154,53 @@ sudo mkdir /etc/nginx/sub.d
 sudo systemctl start nginx
 ```
 
+## netdata
+```
+mkdir /tmp/netdata
+cd /tmp/netdata
+
+# download pieces: kickstart script, static64 tarball, checksums
+curl -s https://my-netdata.io/kickstart-static64.sh > kickstart-static64.sh
+curl -s https://api.github.com/repos/netdata/netdata/releases/latest | grep "browser_download_url.*gz.run" | cut -d '"' -f 4 | wget -qi -
+curl -s https://api.github.com/repos/netdata/netdata/releases/latest | grep "browser_download_url.*txt" | cut -d '"' -f 4 | wget -qi -
+
+# install
+sudo bash /tmp/netdata/kickstart-static64.sh --non-interactive --disable-telemetry --local-files /tmp/netdata/netdata-latest.gz.run /tmp/netdata/sha256sums.txt | sudo tee -a /var/log/netdata-install.log
+
+sudo systemctl stop netdata
+
+sudo mv /opt/netdata/etc/netdata/netdata.conf /opt/netdata/etc/netdata/netdata.conf-orig
+NEW /opt/netdata/etc/netdata/netdata.conf
+
+mkdir /var/log/netdata
+chown netdata.netdata /var/log/netdata
+mkdir /var/lib/netdata
+chown netdata.netdata /var/lib/netdata
+mkdir /var/cache/netdata
+chown netdata.netdata /var/cache/netdata
+
+sudo systemctl start netdata
+```
+
+```
+[global]
+  log directory = /var/log/netdata
+  cache directory = /var/cache/netdata
+  lib directory = /var/lib/netdata
+  home directory = /var/cache/netdata
+  debug log = /var/log/netdata/debug.log
+  error log = /var/log/netdata/error.log
+  access log = /var/log/netdata/access.log
+
+#[registry]
+#  enabled = no
+
+[backend]
+  enabled = yes
+  destination = localhost:2003
+  hostname = data
+```
+
 ## influxdb 1.x
 ```
 # download and install
