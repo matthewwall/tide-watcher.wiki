@@ -154,7 +154,7 @@ sudo mkdir /etc/nginx/sub.d
 sudo systemctl start nginx
 ```
 
-## influxdb
+## influxdb 1.x
 ```
 # download and install
 cd /tmp
@@ -199,4 +199,89 @@ sudo systemctl start influxdb
 # make reverse proxy
 INSTALL /etc/nginx/sub.d/influx.sub
 sudo systemctl restart nginx
+```
+```
+$ diff /etc/influxdb/influxdb.conf /etc/influxdb/influxdb.conf-orig 
+413c413
+<   enabled = false
+---
+>   # enabled = false
+416c416
+<   bind-address = ":2003"
+---
+>   # bind-address = ":2003"
+```
+
+## grafana
+```
+# download and install
+cd /tmp
+wget https://dl.grafana.com/enterprise/release/grafana-enterprise-8.4.5.linux-amd64.tar.gz
+sudo tar xvfz /tmp/grafana-enterprise-8.4.5.linux-amd64.tar.gz -C /opt
+sudo ln -s grafana-8.4.5 /opt/grafana
+
+# create user and permissions
+sudo useradd --system grafana
+sudo mkdir /etc/grafana
+sudo mkdir /var/lib/grafana
+sudo mkdir /var/lib/grafana/plugins
+sudo mkdir /var/lib/grafana/provisioning
+sudo mkdir /var/lib/grafana/dashboards
+sudo chown -R grafana.grafana /var/lib/grafana
+sudo mkdir /var/log/grafana
+sudo chown -R grafana.grafana /var/log/grafana
+
+# prepare config file
+sudo cp /opt/grafana/conf/sample.ini /etc/grafana/grafana.ini-orig
+sudo cp /etc/grafana/grafana.ini-orig /etc/grafana/grafana.ini
+
+# keep data in separate storage area
+sudo mv /var/lib/grafana /data
+sudo ln -s /data/grafana /var/lib/grafana
+
+# do the local configuration
+EDIT /etc/grafana/grafana.ini
+
+# ensure logging to separate area
+INSTALL /etc/rsyslog.d/grafana.conf
+
+# enable log rotation
+INSTALL /etc/logrotate.d/grafana
+
+# start up - systemd
+INSTALL /etc/systemd/system/grafana.service
+sudo systemctl daemon-reload
+sudo systemctl enable grafana
+sudo systemctl start grafana
+
+# make reverse proxy
+INSTALL /etc/nginx/sub.d/grafana.sub
+sudo systemctl restart nginx
+```
+```
+$ diff /etc/grafana/grafana.ini /etc/grafana/grafana.ini-orig 
+15c15
+< data = /var/lib/grafana
+---
+> ;data = /var/lib/grafana
+21c21
+< logs = /var/log/grafana
+---
+> ;logs = /var/log/grafana
+24c24
+< plugins = /var/lib/grafana/plugins
+---
+> ;plugins = /var/lib/grafana/plugins
+27c27
+< provisioning = conf/provisioning
+---
+> ;provisioning = conf/provisioning
+49c49
+< root_url = %(protocol)s://%(domain)s:%(http_port)s/grafana/
+---
+> ;root_url = %(protocol)s://%(domain)s:%(http_port)s/
+1220c1220
+< path = /var/log/grafana
+---
+> ;path = data/log
 ```
