@@ -407,10 +407,10 @@ Ensure the `weewx` user can read USB device
 sudo usermod -a -G plugdev weewx
 ```
 
-/etc/udev/rules.d/weewx.conf
+/etc/udev/rules.d/weewx.rules
 ```
 # davis envoy attached via usb                                                  
-ACTION=="add", SUBSYSTEM=="tty", ATTRS{ID_VENDOR_ID}=="10c4", ATTRS{ID_MODEL_ID}=="ea60", SYMLINK+="envoy", GROUP="plugdev"
+ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="envoy", GROUP="plugdev"
 sudo udevadm control --reload-rules
 ```
 
