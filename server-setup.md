@@ -332,3 +332,84 @@ $ diff /etc/grafana/grafana.ini /etc/grafana/grafana.ini-orig
 ---
 > ;path = data/log
 ```
+
+
+## weewx
+```
+sudo apt update
+sudo apt install python3-configobj
+sudo apt install python3-pil
+sudo apt install python3-serial
+sudo apt install python3-usb
+sudo apt install python3-pip
+sudo apt install python3-cheetah
+sudo apt install python3-ephem
+
+sudo useradd --system weewx
+sudo mkdir /etc/weewx
+sudo mkdir /var/lib/weewx
+sudo chown weewx.weewx /var/lib/weewx
+sudo mkdir /var/log/weewx
+sudo chown weewx.weewx /var/log/weewx
+sudo mkdir /var/run/weewx
+sudo chown weewx.weewx /var/run/weewx
+
+INSTALL /etc/weewx/envoy.conf
+INSTALL /etc/weewx/tide.conf
+
+sudo cp weewx/util/init.d/weewx-multi /etc/init.d
+sudo chmod 755 /etc/init.d/weewx-multi
+```
+
+/etc/default/weewx-multi
+```
+WEEWX_INSTANCES="envoy tide"
+WEEWX_USER=weewx
+WEEWX_BINDIR=/opt/weewx/bin
+WEEWX_CFGDIR=/etc/weewx
+WEEWX_RUNDIR=/run/weewx
+```
+
+/usr/lib/tmpfiles.d/weewx.conf
+```
+d /run/weewx 0755 weewx weewx - -
+```
+
+/etc/logrotate.d/weewx
+```
+/var/log/weewx/*.log {
+  weekly
+  missingok
+  rotate 52
+  compress
+  delaycompress
+  notifempty
+}
+```
+
+/etc/rsyslog.d/weewx.conf
+```
+:programname,isequal,"weewx-envoy" /var/log/weewx/envoy.log
+:programname,isequal,"weewx-envoy" stop
+:programname,isequal,"weewx-tide" /var/log/weewx/tide.log
+:programname,isequal,"weewx-tide" stop
+:programname,isequal,"weewx" /var/log/weewx/weewx.log
+:programname,isequal,"weewx" stop
+:programname,startswith,"wee_" /var/log/weewx/wee.log
+:programname,startswith,"wee_" stop
+```
+```
+sudo systemctl restart rsyslog
+```
+
+Ensure the `weewx` user can read USB device
+```
+sudo usermod -a -G plugdev weewx
+```
+
+/etc/udev/rules.d/weewx.conf
+```
+# davis envoy attached via usb                                                  
+ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea\
+60", SYMLINK+="envoy", GROUP="plugdev"
+```
