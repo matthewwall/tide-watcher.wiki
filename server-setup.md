@@ -41,10 +41,6 @@ sudo mount -a
 
 ## rsyslog server
 
-```
-sudo mkdir /data/rsyslog
-```
-
 /etc/rsyslog.d/10-rsyslog-server.conf
 ```
 # rsyslog psychemag remote log setup
@@ -116,4 +112,10 @@ else ?DYNmessages
   dateext
   delaycompress
 }
+```
+
+```
+sudo mkdir /data/rsyslog
+sudo systemctl stop rsyslog
+sudo systemctl start rsyslog
 ```
