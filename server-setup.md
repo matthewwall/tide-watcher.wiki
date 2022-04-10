@@ -1,5 +1,3 @@
-Instructions for setting up a server for monitoring and reporting.
-
 ## basic packages
 ```
 # for debian systems
