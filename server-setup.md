@@ -128,3 +128,28 @@ sudo mkdir /data/rsyslog
 sudo systemctl stop rsyslog
 sudo systemctl start rsyslog
 ```
+
+## web server
+
+```
+# install nginx
+sudo apt install nginx
+
+# create a generic landing page
+sudo rm /var/www/html/index.nginx-debian.html
+INSTALL /var/www/html/index.html
+
+# shutdown nginx while we reconfigure
+sudo systemctl stop nginx
+
+# configure site
+sudo rm /etc/nginx/sites-enabled/default
+sudo mv /etc/nginx/sites-available/default /etc/nginx/sites-available/default-orig
+INSTALL /etc/nginx/sites-available/default
+sudo ln -s ../sites-available/default /etc/nginx/sites-enabled/default
+# create a place for configurations
+sudo mkdir /etc/nginx/sub.d
+
+# start nginx
+sudo systemctl start nginx
+```
