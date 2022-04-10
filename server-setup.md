@@ -1,0 +1,121 @@
+Instructions for setting up a server for monitoring and reporting.
+
+## basic packages
+```
+# for debian systems
+apt install sudo
+sudo apt install aptitude parted
+sudo apt install rsync screen postfix htop
+sudo apt install lm-sensors net-tools curl wget
+sudo apt install emacs-nox
+sudo apt install git
+```
+
+## basic system setup
+```
+# get rid of useless spewage
+sudo mv /etc/motd /etc/motd-orig
+
+# send root mail to a collective location
+echo root-mail@example.com | sudo tee -a /root/.forward
+```
+
+## additional storage
+
+```
+# data disk
+sudo parted -s -a optimal /dev/sdb mklabel gpt
+sudo parted -s -a optimal /dev/sdb mkpart primary 0% 100%
+sudo mkfs -t ext4 /dev/sdb1
+sudo mkdir /data
+echo "UUID=14032f10-18de-44f2-98fb-63a7c7fdd7d3 /data ext4 errors=remount-ro 0 0" | sudo tee -a /etc/fstab
+
+# backup disk
+sudo parted -s -a optimal /dev/sdc mklabel gpt
+sudo parted -s -a optimal /dev/sdc mkpart primary 0% 100%
+sudo mkfs -t ext4 /dev/sdc1
+sudo mkdir /backup
+echo "UUID=5174068d-28eb-4d56-a5df-1035b3717bfb /backup ext4 errors=remount-ro 0 0" | sudo tee -a /etc/fstab
+
+# mount everything
+sudo mount -a
+```
+
+## rsyslog server
+
+```
+sudo mkdir /data/rsyslog
+```
+
+/etc/rsyslog.d/10-rsyslog-server.conf
+```
+# rsyslog psychemag remote log setup
+
+# Receive logs using tcp or udp
+
+$ModLoad imudp
+$UDPServerRun 514
+
+$ModLoad imtcp
+$InputTCPServerRun 514
+
+# Remote logs go into a separate directory for each client.  These are the
+# files on a regular redhat host.  Use that same pattern when storing files
+# to local storage.
+
+$template DYNkernel,"/data/rsyslog/%HOSTNAME%/kernel"
+$template DYNmessages,"/data/rsyslog/%HOSTNAME%/messages"
+$template DYNsecure,"/data/rsyslog/%HOSTNAME%/secure"
+$template DYNmaillog,"/data/rsyslog/%HOSTNAME%/maillog"
+$template DYNcron,"/data/rsyslog/%HOSTNAME%/cron"
+$template DYNspooler,"/data/rsyslog/%HOSTNAME%/spooler"
+$template DYNboot,"/data/rsyslog/%HOSTNAME%/boot.log"
+$template DYNsystemd,"/data/rsyslog/%HOSTNAME%/systemd"
+$template DYNjournald,"/data/rsyslog/%HOSTNAME%/journald"
+$template DYNapp,"/data/rsyslog/%HOSTNAME%/%PROGRAMNAME%.log"
+
+# save all of the logs to local storage
+if $syslogfacility-text == 'kern' then ?DYNkernel
+else if $syslogfacility-text == 'authpriv' then ?DYNsecure
+else if $syslogfacility-text == 'mail' then -?DYNmaillog
+else if $syslogfacility-text == 'cron' then ?DYNcron
+else if $syslogfacility-text == 'uucp' then ?DYNspooler
+else if $syslogfacility-text == 'news' then ?DYNspooler
+else if $syslogfacility-text == 'local7' then ?DYNboot
+else if $programname == 'systemd' then ?DYNsystemd
+else if $programname == 'systemd-logind' then ?DYNsystemd
+else if $programname startswith 'journal' then ?DYNjournald
+else if $programname == 'nginx' then ?DYNapp
+else if $programname == 'httpd' then ?DYNapp
+else if $programname == 'gitlab' then ?DYNapp
+else if $programname == 'influxd' then ?DYNapp
+else if $programname == 'grafana-server' then ?DYNapp
+else if $programname == 'confluence' then ?DYNapp
+else if $programname == 'jira' then ?DYNapp
+else ?DYNmessages
+
+# stop here for everything other than the syslog server
+:hostname,!isequal,"slrsvr" stop
+```
+
+/etc/logrotate.d/rsyslog-server
+```
+/data/rsyslog/*/kernel
+/data/rsyslog/*/messages
+/data/rsyslog/*/secure
+/data/rsyslog/*/boot.log
+/data/rsyslog/*/maillog
+/data/rsyslog/*/cron
+/data/rsyslog/*/spooler
+/data/rsyslog/*/systemd
+/data/rsyslog/*/journald
+/data/rsyslog/*/*.log
+{
+  compress
+  missingok
+  weekly
+  rotate 600
+  dateext
+  delaycompress
+}
+```
