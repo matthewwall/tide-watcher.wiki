@@ -32,3 +32,7 @@ mounting panel rear<br/>
 </td>
 </tr>
 </table>
+
+## Guides
+
+[Server setup](server-setup)
