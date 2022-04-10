@@ -172,12 +172,12 @@ sudo systemctl stop netdata
 sudo mv /opt/netdata/etc/netdata/netdata.conf /opt/netdata/etc/netdata/netdata.conf-orig
 NEW /opt/netdata/etc/netdata/netdata.conf
 
-mkdir /var/log/netdata
-chown netdata.netdata /var/log/netdata
-mkdir /var/lib/netdata
-chown netdata.netdata /var/lib/netdata
-mkdir /var/cache/netdata
-chown netdata.netdata /var/cache/netdata
+sudo mkdir /var/log/netdata
+sudo chown netdata.netdata /var/log/netdata
+sudo mkdir /var/lib/netdata
+sudo chown netdata.netdata /var/lib/netdata
+sudo mkdir /var/cache/netdata
+sudo chown netdata.netdata /var/cache/netdata
 
 sudo systemctl start netdata
 ```
@@ -192,13 +192,13 @@ sudo systemctl start netdata
   error log = /var/log/netdata/error.log
   access log = /var/log/netdata/access.log
 
-#[registry]
-#  enabled = no
+[registry]
+  enabled = no
 
 [backend]
   enabled = yes
-  destination = localhost:2003
-  hostname = data
+  destination = INFLUX_SERVER_NAME:2003
+  hostname = HOSTNAME
 ```
 
 ## influxdb 1.x
