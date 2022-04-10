@@ -153,3 +153,11 @@ sudo mkdir /etc/nginx/sub.d
 # start nginx
 sudo systemctl start nginx
 ```
+
+## influxdb
+```
+cd /tmp
+wget https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10-static_linux_amd64.tar.gz
+sudo tar xfz /tmp/influxdb-1.8.10-static_linux_amd64.tar.gz -C /opt
+sudo ln -s influxdb-1.8.10-1 /opt/influxdb
+```
