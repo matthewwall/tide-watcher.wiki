@@ -39,6 +39,15 @@ echo "UUID=5174068d-28eb-4d56-a5df-1035b3717bfb /backup ext4 errors=remount-ro 0
 sudo mount -a
 ```
 
+## time server
+```
+sudo apt install openntpd
+sudo cp -p /etc/openntpd/ntpd.conf /etc/openntpd/ntpd.conf-orig
+echo "listen on *" | sudo tee -a /etc/openntpd/ntpd.conf
+sudo systemctl stop openntpd
+sudo systemctl start openntpd
+```
+
 ## rsyslog server
 
 /etc/rsyslog.d/10-rsyslog-server.conf
