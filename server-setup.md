@@ -422,6 +422,8 @@ sudo apt remove brltty
 Diagnostics:
 ```
 sudo udevadm list /dev/ttyUSB0
+sudo udevadm info -a -p $(udevadm info -q path -n /dev/ttyUSB0)
+sudo udevadm test $(udevadm info -q path -n /dev/ttyUSB0)
 ```
 
 
