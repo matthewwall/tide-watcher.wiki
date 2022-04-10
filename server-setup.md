@@ -410,6 +410,18 @@ sudo usermod -a -G plugdev weewx
 /etc/udev/rules.d/weewx.conf
 ```
 # davis envoy attached via usb                                                  
-ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea\
-60", SYMLINK+="envoy", GROUP="plugdev"
+ACTION=="add", SUBSYSTEM=="tty", ATTRS{ID_VENDOR_ID}=="10c4", ATTRS{ID_MODEL_ID}=="ea60", SYMLINK+="envoy", GROUP="plugdev"
+sudo udevadm control --reload-rules
 ```
+
+```
+# punt brltty - it just interferes
+sudo apt remove brltty
+```
+
+Diagnostics:
+```
+sudo udevadm list /dev/ttyUSB0
+```
+
+
