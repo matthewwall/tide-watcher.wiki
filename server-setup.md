@@ -414,6 +414,17 @@ ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea6
 sudo udevadm control --reload-rules
 ```
 
+Ensure the `weewx` user can read the serial port
+```
+sudo usermod -a -G dialout weewx
+```
+
+Ensure the `weewx` user can write reports to the web space
+```
+sudo chgrp weewx /var/www/html
+sudo chmod 2775 /var/www/html
+```
+
 ```
 # punt brltty - it just interferes
 sudo apt remove brltty
