@@ -7,12 +7,16 @@ The Vinalhaven Weather/Tide station will be installed at the ferry dock in Carve
 <table>
 <tr>
 <td>
-<a href="https://user-images.githubusercontent.com/6115213/161763898-613de1a2-0081-4518-a7c4-39e0f336ecb6.png"><img src="https://user-images.githubusercontent.com/6115213/161763898-613de1a2-0081-4518-a7c4-39e0f336ecb6.png" width="200"/></a><br/>
-VHSLR Block Diagram<br/>
-<a href="vh-slr-block-diagram-220405.graffle">diagram source</a>
+<a href="https://user-images.githubusercontent.com/6115213/175181850-1e969ff0-6527-42f1-9dff-5571a211c052.png"><img src="https://user-images.githubusercontent.com/6115213/175181850-1e969ff0-6527-42f1-9dff-5571a211c052.png" width="200"/></a><br/>
+VHSLR Data Collection Network<br/>
+</td>
+<td>
+<a href="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png"><img src="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png" width="200"/></a><br/>
+VHSLR Data Distribution<br/>
 </td>
 </tr>
 </table>
+
 
 ## Site photos
 
