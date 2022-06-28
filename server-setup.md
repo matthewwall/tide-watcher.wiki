@@ -154,6 +154,31 @@ sudo mkdir /etc/nginx/sub.d
 sudo systemctl start nginx
 ```
 
+## web server snippets
+
+/etc/nginx/sub.d/grafana.sub
+```
+location /grafana/ {
+  proxy_pass http://127.0.0.1:3000/;
+}
+```
+
+/etc/nginx/sub.d/influxdb.sub
+```
+location /influx/ {
+  proxy_pass http://127.0.0.1:8086/;
+}
+```
+
+/etc/nginx/sub.d/eyesee.sub
+```
+location /eyesee/ {
+  proxy_pass http://127.0.0.1:3002/;
+}
+```
+
+
+
 ## netdata
 ```
 mkdir /tmp/netdata
