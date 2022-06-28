@@ -465,4 +465,18 @@ sudo udevadm info -a -p $(udevadm info -q path -n /dev/ttyUSB0)
 sudo udevadm test $(udevadm info -q path -n /dev/ttyUSB0)
 ```
 
+## eyesee
+
+/etc/eyesee/eyesee.js
+```
+var CFG = {
+    "max_age": 1, // days - how many days to display in single page             
+    "type": 'img', // default media to display: img or vid                      
+    "camera": "east", // default camera                                         
+    "cameras": [
+        { "camera_id": '192.168.8.10', "camera_label": 'east' },
+        { "camera_id": '192.168.8.12', "camera_label": 'south' }
+    ]
+};
+```
 
