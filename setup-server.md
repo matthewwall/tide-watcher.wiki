@@ -191,7 +191,16 @@ location /eyesee/ {
 ```
 # need fcgiwrap when using nginx as web server
 sudo apt install fcgiwrap
+sudo apt install libfcgi-perl
+sudo apt install libcgi-pm-perl
 ```
+
+Comment these lines in /etc/nginx/fastcgi_params
+```
+#fastcgi_param  SCRIPT_NAME        $fastcgi_script_name;
+#fastcgi_param  DOCUMENT_ROOT      $document_root;
+```
+
 
 
 ## netdata
