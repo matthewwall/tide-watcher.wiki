@@ -467,6 +467,41 @@ sudo udevadm test $(udevadm info -q path -n /dev/ttyUSB0)
 
 ## eyesee
 
+```
+cd /opt
+git clone ...
+cd eyesee
+./install.sh
+```
+
+/etc/default/eyesee
+```
+GETIMG=/opt/eyesee/bin/getimg.pl
+CFG=/etc/eyesee/eyesee.cfg
+LOGDIR=/var/log/eyesee
+
+# list of cameras, using IP address or resolvable hostname
+CAMERA_LIST="192.168.8.10 192.168.8.12"
+```
+
+/etc/eyesee/eyesee.cfg
+```
+# configuration for eyesee image/video collection
+
+# Options for getimg
+GETIMG_CTYPE=reolink
+GETIMG_USER=xxx
+GETIMG_PASS=xxx
+GETIMG_CRED_PROTO=cgi
+GETIMG_WAIT=60
+
+# Options for mkvid
+MKVID_MAXAGE=5400
+
+# Options for the reaper
+REAPER_MAXAGE=14
+```
+
 /etc/eyesee/eyesee.js
 ```
 var CFG = {
