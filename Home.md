@@ -1,6 +1,6 @@
 # Vinalhaven Weather/Tide Station
 
-The Vinalhaven Weather/Tide station will be installed at the ferry dock in Carver's Harbor.
+The Vinalhaven Weather/Tide station is installed at the ferry dock in Carver's Harbor.
 
 ## Architecture
 
