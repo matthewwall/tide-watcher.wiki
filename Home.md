@@ -8,7 +8,7 @@ The Vinalhaven Weather/Tide station will be installed at the ferry dock in Carve
 <tr>
 <td>
 <a href="https://user-images.githubusercontent.com/6115213/175181850-1e969ff0-6527-42f1-9dff-5571a211c052.png"><img src="https://user-images.githubusercontent.com/6115213/175181850-1e969ff0-6527-42f1-9dff-5571a211c052.png" width="200"/></a><br/>
-VH Data Collection Network<br/>
+VH Data Collection<br/>
 </td>
 <td>
 <a href="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png"><img src="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png" width="200"/></a><br/>
