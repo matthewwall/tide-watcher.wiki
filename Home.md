@@ -40,3 +40,4 @@ mounting panel rear<br/>
 ## Guides
 
 [Server setup](server-setup)
+[Maintenance](maintenance)
