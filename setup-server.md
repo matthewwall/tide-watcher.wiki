@@ -188,6 +188,10 @@ location /eyesee/ {
 }
 ```
 
+```
+# need fcgiwrap when using nginx as web server
+sudo apt install fcgiwrap
+```
 
 
 ## netdata
