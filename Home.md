@@ -39,7 +39,6 @@ mounting panel rear<br/>
 
 ## Guides
 
-* [Aggregator setup](setup-aggregator)
-* [Collector setup](setup-collector)
+* [Server setup](setup-server)
 * [Camera setup](setup-camera)
 * [Maintenance](maintenance)
