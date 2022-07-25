@@ -1,0 +1,9 @@
+- monitoring tasks
+  - check for last data
+  - check for data accuracy
+- maintenance tasks
+  - clean the rain bucket (once per quarter?)
+  - clean the water temperature sensor (once per year?)
+  - clean the camera lenses (every other year?)
+- troubleshooting
+  - when envoy loses connection to iss
