@@ -142,6 +142,23 @@ For the tide gauge in Belfast, we uses a very concise keyword encoding with sing
 
 The key value pairs are separate commas and the keys are single letter characters followed by digits presenting integer values.  When the Raspberry Pi receives these messages, it uses a dictionary to translate from the single letter keys to more readable word keys.  In this example, S is sensor number, U is the ultrasonic range, R is the radar range, T is the temperature inside the box holding the electronics, and C is a message count that increments by one each message with a range from 00 to 99.  The message count allows us to detect when we've missed one more more messages.
 
+# LoRa Radio
+
+## Introduction
+
+## Message Format
+
+## Parameters: Spreading factor and Bandwidth
+
+## Airtime Calculator
+(https://www.thethingsnetwork.org/airtime-calculator)
+
+## Requirements and Limitations in United States
+
+## Devices
+
+
+
 
 # Glossary
 
