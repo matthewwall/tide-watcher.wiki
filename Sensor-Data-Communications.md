@@ -18,7 +18,7 @@ CAN standard message frames consist of an 11-bit device identifier, some status 
 
 NEMA-2000 (N2K) is a newer messaging protocol that's compatible with CAN-Bus and designed for marine applications, for example connecting GPS, wind sensors, depth sounders, chart plotters, and auto-pilots. N2K has a data rate of 250k bps and, like CAN Bus, uses a binary message format.  Like CAN Bus, it supports multiple talkers and listeners connected to a single *backbone* cable.  The max cable length is 250m.
 
-Like CAN-Bus, N2K message frames consist of addressing and status fields and typically eight bytes of data. The message header includes a Parameter Group Number (PGN) which determines how the what type of data is contained in the message and how it should be interpreted.  There are PGN numbers assigned for each type of sensor, actuator, etc, e.g. compass, GPS/GNSS, rudder, water depth, and wind sensors.  There are even PGN's assigned to tide gauges and weather stations.  Here are some example PGN's and their corresponding data formats:
+Like CAN-Bus, N2K message frames consist of addressing and status fields and typically eight bytes of data but N2K also allows multi-frame packets with more than 8 data bytes. The message header includes a Parameter Group Number (PGN) which determines how the what type of data is contained in the message and how it should be interpreted.  There are PGN numbers assigned for each type of sensor, actuator, etc, e.g. compass, GPS/GNSS, rudder, water depth, and wind sensors.  There are even PGN's assigned to tide gauges and weather stations.  Here are some [example PGN's and their corresponding data formats:](https://github.com/canboat/canboat/blob/633aff0cc76bf86d67ee5b81899c78cbfd63917c/analyzer/pgn.h) 
 
 ```
 {"GNSS Position Data",
@@ -89,16 +89,63 @@ Like CAN-Bus, N2K message frames consist of addressing and status fields and typ
       {"Station Name", BYTES(257), RES_STRING, false, 0, ""},
       {0}}}
 ```
+NMEA 2000 Copyright info from the [CANNBOAT](https://github.com/canboat/canboat) open source project:
 
+*The NMEA 2000 database and implementation is copyrighted by the NMEA (National Marine Electronics Association). Access is restricted to members and parties that pay for it. If they do so they are not able to divulge the content of the database, thus making it impossible for open source developers to get access to it.*
 
+*For this reason, we have reverse engineered the NMEA 2000 database by network observation and assembling data from public sources. Since we are reverse engineering we are also able to include company-specific PGNs from companies such as Navico, Airmar, Garmin, Raymarine and Furuno.*
 
+# Binary vs Character encoding
 
+When specifying a message format, one choice is whether to encode numeric values as binary values or as alphanumberic characters for the digits of the numeric value (and it's sign).  Binary encoding is much more compact but character encoding is easy to read for debugging purposes.  For example, a single 8 bit byte of a binary temperature value could encode whole number temperatures from +127 degrees to -128 degrees where as a representing the same range of temperatures with character encoding would require four characters (a sign plus three digits) or three characters if you limited the range from 127 to -99 degrees.  In this example binary coding would represent the temperature value in a single byte but character encoding would require three or four bytes.
+
+# Positional vs Keyword Data Encoding
+
+The examples shown above for NMEA-2000 message packets are an example of positional data encoding in that the individual data values are always in a particular position in the byte sequence of a message and that positional information is known by both the sender and receiver.
+
+With keyword data encoding, each data values is attached to a key describing what that data value represents.
+
+As an example, a temperature/humidity/barometer sensor with a sensor id of 234 and with current measurements of 35°C, 54%, and 1013.25 millibars might be encoded as follows with positional and then keyword encoding:
+
+```
+Positional Encoding
+  [ 234, THB, 35, 54, 1013.25 ]  - 21 characters including commas but with spaces and [] removed
+
+Keyword Encoding
+  [id : 234, type: THB, temperature: 35.3,humidity: 53, barometer: 1013.25 ]  - 62 characters incl commas but no space or []
+'''
+
+Of course, you can shorten the keys to be abbreviations but when taken to an extreme will reduce the readability of the message.
+
+An advantage of keyword encoding is when not all data values need to be included in every message.  If some values are changing more rapidly they can be included in every message but other data values that change more slowly can be sent separately at a slower rate or only included in some of the data messages.  This could also be done with positional encoding by having the less frequently changing data values optionally included at the end of the message.
+
+# InfluxDB Line Protocol
+
+Another example of a keyword message format is the *line protocol* that is accepted as an input data format by the InfluxDB database.  There's the syntax and an example:
+
+```
+// Syntax
+<measurement>[,<tag_key>=<tag_value>[,<tag_key>=<tag_value>]] <field_key>=<field_value>[,<field_key>=<field_value>] [<timestamp>]
+
+// Example encoding a measurement name of *tide_height* with two tags: *location* and *sensor_type*, a field labeled *range* and a timestamp  at the end:
+
+tide_height,location=Belfast,sensorType=ultrasonic range=2375 1556813561098000000
+
+```
+
+# Belfast Tide Gauge Keyword Encoding
+For the tide gauge in Belfast, we uses a very concise keyword encoding with single letter keys to send data across the LoRa link.  Here's an example:
+
+```
+  S1,U2345,R2388,T23,C87
+
+The key value pairs are separate commas and the keys are single letter characters followed by digits presenting integer values.  When the Raspberry Pi receives these messages, it uses a dictionary to translate from the single letter keys to more readable word keys.  In this example, S is sensor number, U is the ultrasonic range, R is the radar range, T is the temperature inside the box holding the electronics, and C is a message count that increments by one each message with a range from 00 to 99.  The message count allows us to detect when we've missed one more more messages.
 
 
 # Glossary
 
- - [MQTT] (https://mqtt.org/): a messaging protocol for sensors and similar internet-connected devices.  Sensor data is published( to an MQTT *broker* and then other clients can subscribe to specific message *topics*
+ - [MQTT](https://mqtt.org/): a messaging protocol for sensors and similar internet-connected devices.  Sensor data is published( to an MQTT *broker* and then other clients can subscribe to specific message *topics*
 
- - [InfluxDB] (https://www.influxdata.com/products/influxdb-overview/): an open source timeseries data base
+ - [InfluxDB](https://www.influxdata.com/products/influxdb-overview/): an open source timeseries data base
 
- - [LoRa] (https://www.digikey.com/en/maker/blogs/introduction-to-lora-technology) is a radio communication technology aimed at low power, low data rate applications with line-of-site transmission distance in the range of 2 to 10 km.
+ - [LoRa](https://www.digikey.com/en/maker/blogs/introduction-to-lora-technology) is a radio communication technology aimed at low power, low data rate applications with line-of-site transmission distance in the range of 2 to 10 km.
