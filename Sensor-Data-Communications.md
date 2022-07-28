@@ -97,7 +97,7 @@ NMEA 2000 copyright info from the [CANNBOAT](https://github.com/canboat/canboat)
 
 # Binary vs Character encoding
 
-When specifying a message format, one choice is whether to encode numeric values as binary values or as alphanumberic characters for the digits of the numeric value (and it's sign).  Binary encoding is much more compact but character encoding is easy to read for debugging purposes.  For example, a single 8 bit byte of a binary temperature value could encode whole number temperatures from +127 degrees to -128 degrees where as a representing the same range of temperatures with character encoding would require four characters (a sign plus three digits) or three characters if you limited the range from 127 to -99 degrees.  In this example binary coding would represent the temperature value in a single byte but character encoding would require three or four bytes.
+When specifying a message format, one choice is whether to encode numeric values as binary values or as alphanumberic characters for the digits of the numeric value (and its sign).  Binary encoding is much more compact but character encoding is easy to read for debugging purposes.  For example, a single 8 bit byte of a binary temperature value could encode whole number temperatures from +127 degrees to -128 degrees where as a representing the same range of temperatures with character encoding would require four characters (a sign plus three digits) or three characters if you limited the range from 127 to -99 degrees.  In this example binary coding would represent the temperature value in a single byte but character encoding would require three or four bytes.
 
 # Positional vs Keyword Data Encoding
 
