@@ -117,7 +117,7 @@ Keyword Encoding
 
 Of course, you can shorten the keys to be abbreviations but when taken to an extreme will reduce the readability of the message.
 
-An advantage of keyword encoding is when not all data values need to be included in every message.  If some values are changing more rapidly they can be included in every message but other data values that change more slowly can be sent separately at a slower rate or only included in some of the data messages.  This could also be done with positional encoding by having the less frequently changing data values optionally included at the end of the message.
+An advantage of keyword encoding is that not all data values need to be included in every message.  If some values are changing more rapidly they can be included in every message but other data values that change more slowly can be sent in separate messaages at a slower rate or only included in some of the data messages.  This could also be done, to a lesser degree, with positional encoding by having the less frequently changing data values optionally included at the end of the message.
 
 # InfluxDB Line Protocol
 
