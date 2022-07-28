@@ -89,7 +89,7 @@ Like CAN-Bus, N2K message frames consist of addressing and status fields and typ
       {"Station Name", BYTES(257), RES_STRING, false, 0, ""},
       {0}}}
 ```
-NMEA 2000 Copyright info from the [CANNBOAT](https://github.com/canboat/canboat) open source project:
+NMEA 2000 copyright info from the [CANNBOAT](https://github.com/canboat/canboat) open source project:
 
 *The NMEA 2000 database and implementation is copyrighted by the NMEA (National Marine Electronics Association). Access is restricted to members and parties that pay for it. If they do so they are not able to divulge the content of the database, thus making it impossible for open source developers to get access to it.*
 
