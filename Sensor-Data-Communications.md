@@ -132,6 +132,13 @@ Another example of a keyword message format is the *line protocol* that is accep
 tide_height,location=Belfast,sensorType=ultrasonic range=2375 1556813561098000000
 
 ```
+# MQTT
+MQTT is a lightweight, real-time messaging service designed for relaying sensor data and using a publish/subscribe architecture.  Sensor devices can publish topics and associated data values to a MQTT broker and other devices can subscribe to topics to receive real-time values associated with that topic.  Here's an example of the MQTT message and topic format for the ThingSpeak IOT service:
+
+```
+  Topic: channels/33301/publish
+  Payload: field1=45&field2=60&status=MQTTPUBLISH
+``` 
 
 # Belfast Tide Gauge Keyword Encoding
 For the tide gauge in Belfast, we uses a very concise keyword encoding with single letter keys to send data across the LoRa link.  Here's an example:
