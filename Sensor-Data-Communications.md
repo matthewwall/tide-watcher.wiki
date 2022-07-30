@@ -149,7 +149,56 @@ For the tide gauge in Belfast, we uses a very concise keyword encoding with sing
 
 The key value pairs are separate commas and the keys are single letter characters followed by digits presenting integer values.  When the Raspberry Pi receives these messages, it uses a dictionary to translate from the single letter keys to more readable word keys.  In this example, S is sensor number, U is the ultrasonic range, R is the radar range, T is the temperature inside the box holding the electronics, and C is a message count that increments by one each message with a range from 00 to 99.  The message count allows us to detect when we've missed one more more messages.
 
-# LoRa Radio
+# APRS/CWOP
+There's another sensor reporting protocol, called Automatic Packet Reporting System (APRS), that came out of the amateur radio community and that was originally used to report position information across VHF radio links. It was later expanded to include weather reports that upload data from weather stations over the internet.  This weather reporting use of APRS is referred to as the Citizen Weather Observer Program (CWOP) and is open for use by any personal weather station.  Because it was originally used for transmitting over radio links where data rates were limited, it uses a very abbreviated keyword encoding.  Here's description of the how it encodes weather sensor data:
+
+From the [APRS protocol specification](http://www.aprs.org/APRS-docs/PROTOCOL.TXT)
+```
+WEATHER REPORT:  APRS uses the underline symbol character for WX reports.
+For these, the COURSE/SPEED field is used for the WIND and the remainder 
+of the comment line contains other weather items.  See WX.TXT 
+
+    @DDHHMM/DDMM.hhN/DDDMM.hhW_CSE/SPDgXXXtXXXrXXXpXXXPXXXhXXbXXXXXdU2k
+    DDHHMM, is the day, hours (0 - 23), and minutes. You can also encode just the time as HHMMSS followed by an h character (e.g. HHMMSSh)
+    The next two fields DDMM.hhN/DDMM.hhW are lat/lon
+    The underscore character after the W (for West) in the longitude indicates this is a weather report
+        other symbols are used to indiate other types of messages
+    CSE/SPD was used for course and speed for position reports but is for wind direction and speed
+        so CSE is replaced with the three digit wind direction in degrees from true north and SPD is the 3 digit average wind speed in mph
+    g is wind gust speed
+    t is temperature in degrees Fahrenheit
+    r is in hundredths of an inch of rain in the LAST HOUR
+    p is in hundredths of an inch of rain in the LAST 24 HOURS
+    P is in hundredths of an inch of rain since midnight
+    s is INCHES of snow in the last 24 hours
+    b is in tenths of millibars
+    h is percent humidity (00=100%)
+    dU2k is Ultimeter 2000, /U5 is the 500 and /Dvs is Davis
+         The "d" means it is running DOS
+    Lxxx is luminosity in Watts per square meter 999 and below
+    lxxx is luminosity in Watts per square meter 1000 and above
+         L is inserted in place of one of the rain values.
+```
+
+Water level reporting was added to CWOP in 2006 but it is rarely used compared to weather station reports.  It's documented [here](http://aprs.org/aprs12/watergage.txt).  There were three fields added at that time that are compatible for reporting water level, water gauge device type, and battery voltage in position or weather report messages as follows:
+
+```
+   Fxxxx  water level above or below flood stage or mean tide in tenths
+          of a foot.  Values can range between +999 and -999 in tenths 
+          meaning -99.Fxxxx  water level above or below flood stage or mean tide in tenths
+          of a foot.  Values can range between +999 and -999 in tenths 
+          meaning -99.9 to +99.9 feet.  Meters are not used for the on
+          air format because it gives too little or too much resolution
+          to fit in the fixed length 4 bytes that are required.9 to +99.9 feet.  Meters are not used for the on
+          air format because it gives too little or too much resolution
+          to fit in the fixed length 4 bytes that are required.
+
+   Vxxx   battery volts in tenths   128 would mean 12.8 volts
+
+   Zxx    Device type
+```
+
+# LoRa Radio and LoRaWAN
 
 ## Introduction
 
