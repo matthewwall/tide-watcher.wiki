@@ -198,9 +198,14 @@ Water level reporting was added to CWOP in 2006 but it is rarely used compared t
    Zxx    Device type
 ```
 
+# Davis Vantage Pro Weather Station Radio Link
+
+As another example of sending real-time sensor data over a radio link, the Davis Vantage Pro sends data from it's weather sensors to its display panel (and other devices to connect to computers or upload the data) using a binary and positional encoding.  It's a prioritary encoding but has been reverse engineered and documented here: [https://github.com/dekay/im-me/blob/master/pocketwx/src/protocol.txt](https://github.com/dekay/im-me/blob/master/pocketwx/src/protocol.txt).  In summary, it transmits an 8 byte message every 2.5 seconds, indluding a one byte header, five bytes of data, and a two byte CRC.  Wind speed and direction sent in every message while the data from sensors with more gradually changing values are included in messages less frequently.  For example, the temperature is included in every fourth message so it updates once every 10 seconds. The high ratio of CRC bits to header/message bits gives them a very high probability of correctly identifying message errors introduced over the radio link and rejecting those messages. 
+
 # LoRa Radio and LoRaWAN
 
 ## Introduction
+The LoRa radio protocol is a priority radio modulation technique that achieves relatively long range, 2 - 10km, at a relatively low transmit power level of 20mW.  In the US, it's assigned to the unlicensed ISM frequency band around 915MHz.  In other countries, a duty cycle limition of 1% is specified for LoRa transmissions but in the US, there's only a 
 
 ## Message Format
 
