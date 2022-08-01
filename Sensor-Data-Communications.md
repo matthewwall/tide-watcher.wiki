@@ -205,14 +205,14 @@ As another example of sending real-time sensor data over a radio link, the Davis
 # LoRa Radio and LoRaWAN
 
 ## Introduction
-The LoRa radio protocol is a priority radio modulation technique that achieves relatively long range, 2 - 10km, at a relatively low transmit power level of 20mW.  In the US, it's assigned to the unlicensed ISM frequency band around 915MHz.  In other countries, a duty cycle limition of 1% is specified for LoRa transmissions but in the US, there's only a 
+The LoRa radio protocol is a priority radio modulation technique that achieves relatively long range, 2 - 10km, at a relatively low transmit power level of 20mW.  The LoRa protocol defines the physical and packet structure.  LoRaWAN is a higher level protocol built on top of LoRa that defines addressing, quality of service levels, provisioning, etc.  LoRaWAN is designed around hundreds to thousands of devices that are each transmitting short packets (10 - 50 bytes) at a rate of of tens to hundreds of packets per hour. [Reference](https://arxiv.org/pdf/1607.08011.pdf#:~:text=LoRaWAN%20is%20a%20network%20stack,of%20nodes%20deployed%20kilometers%20away)
 
 ## Message Format
 
 ## Parameters: Spreading factor and Bandwidth
 
 ## Airtime Calculator
-(https://www.thethingsnetwork.org/airtime-calculator)
+[Airtime Calculator](https://www.thethingsnetwork.org/airtime-calculator)
 
 ## Requirements and Limitations in United States
 
