@@ -14,6 +14,10 @@ VH Data Collection<br/>
 <a href="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png"><img src="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png" width="200"/></a><br/>
 VH Data Distribution<br/>
 </td>
+<td>
+<a href="vh-tide-stations.png"><img src="vh-tide-stations.png" width="200"/></a><br/>
+Station Locations<br/>
+</td>
 </tr>
 </table>
 
