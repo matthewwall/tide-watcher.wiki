@@ -43,6 +43,44 @@ mounting panel front<br/>
 mounting panel rear<br/>
 </td>
 </tr>
+<tr>
+<td>
+<a href="vh-site/maxbotix-sensor.png"><img src="vh-site/maxbotix-sensor.png" width="200"/></a><br/>
+maxbotix sensor<br/>
+</td>
+<td>
+<a href="vh-site/installation.png"><img src="vh-site/installation.png" width="200"/></a><br/>
+installing the station<br/>
+</td>
+<td>
+<a href="vh-site/complete-station.png"><img src="vh-site/complete-station.png" width="200"/></a><br/>
+complete station<br/>
+</td>
+</tr>
+<tr>
+<td>
+<a href="vh-site/station-with-anemometer.png"><img src="vh-site/station-with-anemometer.png" width="200"/></a><br/>
+station with anemometer<br/>
+</td>
+<td>
+<a href="vh-site/maxbotix-installed.png"><img src="vh-site/maxbotix-installed.png" width="200"/></a><br/>
+maxbotix installed<br/>
+</td>
+<td>
+<a href="vh-site/server.png"><img src="vh-site/server.png" width="200"/></a><br/>
+server<br/>
+</td>
+</tr>
+<tr>
+<td>
+<a href="vh-site/poe-injector.png"><img src="vh-site/poe-injector.png" width="200"/></a><br/>
+poe injector<br/>
+</td>
+<td>
+<a href="vh-site/wifi-relay.png"><img src="vh-site/wifi-relay.png" width="200"/></a><br/>
+wifi relay<br/>
+</td>
+</tr>
 </table>
 
 ## Guides
