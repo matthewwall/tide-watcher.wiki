@@ -7,12 +7,16 @@ The Vinalhaven Weather/Tide station is installed at the ferry dock in Carver's H
 <table>
 <tr>
 <td>
-<a href="https://user-images.githubusercontent.com/6115213/175181850-1e969ff0-6527-42f1-9dff-5571a211c052.png"><img src="https://user-images.githubusercontent.com/6115213/175181850-1e969ff0-6527-42f1-9dff-5571a211c052.png" width="200"/></a><br/>
-VH Data Collection<br/>
+<a href="data-collection-network.png"><img src="data-collection-network.png" width="200"/></a><br/>
+Data Collection Network<br/>
 </td>
 <td>
-<a href="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png"><img src="https://user-images.githubusercontent.com/6115213/175182009-3001b855-b9ae-474a-846f-c3b24c1513e7.png" width="200"/></a><br/>
-VH Data Distribution<br/>
+<a href="distribution-options.png"><img src="distribution-options.png" width="200"/></a><br/>
+Data Distribution Options<br/>
+</td>
+<td>
+<a href="tide-station-data-flow.png"><img src="tide-station-data-flow.png" width="200"/></a><br/>
+Data Flow<br/>
 </td>
 <td>
 <a href="vh-tide-stations.png"><img src="vh-tide-stations.png" width="200"/></a><br/>
