@@ -43,3 +43,6 @@ This page lists options for naming and sensor identification.
 * need a single meta file that explains information about the observations
 
 * use JSON to represent the meta info.  single JSON file for set of sensors.
+
+* how to map mqtt topics, fields, messages into influx database, measurement, field, tag?  need to enumerate the syntax for mqtt and influx, then create examples of how to do the mapping from mqtt to influx.  explain how time would be handled.
+                                                        
