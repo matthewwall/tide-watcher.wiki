@@ -8,7 +8,7 @@ The LoRa Modulation method is a form of spread-spectrum where symbols are transm
 
 ![LoRa Up-Chirp or a signal with an increasing frequency](https://3.bp.blogspot.com/-sbxiznl087c/WGTxuswYYwI/AAAAAAAAGXQ/W1prxu4XN1w0zAgG_USLgQDtq4FKd2dcACLcB/s1600/520px-Linear-chirp.svg.png)
 
-And here is a LoRa packet, comprised of a series of symbols encoded with chirps, plotted with time on the horizontal axis and frequency on the vertical axis.
+A LoRa physical layer packet consists of eight preamble symbols, two synchronization symbols, the physical payload, and an optional Cyclic Redundancy Check (CRC) that used to identify corrupted packets.  Here is a LoRa packet, comprised of a series of symbols encoded with chirps, plotted as a spectrogram with time on the horizontal axis and frequency on the vertical axis.  It has eight up-chirps as the preamble, two down-chirps as the synchronization symbols, followed by five modulated symbols which make up the payload.
 ![A series of LoRa chirps or frequency ramps](https://2.bp.blogspot.com/-6EaWfBhldww/WGTyLsaqeNI/AAAAAAAAGXY/pqA4r6zTq90gCZuMONuVF2oVdJCw2e8QQCLcB/s640/LoRa_Symbols_01.png)
 
 ## Parameters: Spreading factor and Bandwidth
