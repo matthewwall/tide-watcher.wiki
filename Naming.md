@@ -11,6 +11,10 @@ This page lists options for naming and sensor identification.
 
 * name of the observation, e.g., wind_speed
 
+## What are the observations?
+
+* tide height 
+
 ## Options
 
 * mixed case vs lower case
