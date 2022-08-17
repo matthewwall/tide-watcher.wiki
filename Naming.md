@@ -42,3 +42,4 @@ This page lists options for naming and sensor identification.
 
 * need a single meta file that explains information about the observations
 
+* use JSON to represent the meta info.  single JSON file for set of sensors.
