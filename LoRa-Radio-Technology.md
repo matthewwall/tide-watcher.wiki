@@ -20,10 +20,11 @@ The LoRa physical layer is characterized by several parameters:
 - Bandwidth - options are typically 125K, 250k, or 500k Hz which defines the range of frequencies that the chirps ramp over.
 -- A higher bandwidth is required for higher data transmission rate but results in decreased communication range and sensitivity.
 - Spreading Factor - 
--- A higher spreading rate increases by adding redundancy the communication range at the expense of energy consumption and "on-air" time
-  Here's an image showing the effect of changing the spreading factor:
+-- A higher spreading rate increases by adding redundancy the communication range at the expense of energy consumption and Time-on-Air (ToA)
+-- Here's an image showing the effect of changing the spreading factor:
   ![Spectrogram of chirps with Spreading Factors ranging from 7 to 12](https://4.bp.blogspot.com/-c4caXVo-zuI/WGTx7K0etbI/AAAAAAAAGXU/nyvUa81OLIoTGopjDO3gnrHyCgsIyVktgCLcB/s1600/SF_Comparasion_7_12.png)
-- Coding Rate - options are 4/5, 4/6, 4/7, 4/8.  Large coding rates increase protection against decoding errors at the expense of longer physical packets and thus longer on-air time
+-- Here's a video illustrating the effect of [LoRa Chirp Video 3m50s](https://www.youtube.com/watch?v=dxYY097QNs0)
+- Coding Rate - options are 4/5, 4/6, 4/7, 4/8.  Large coding rates increase protection against decoding errors at the expense of longer physical packets and thus longer ToA.
 
 
 
