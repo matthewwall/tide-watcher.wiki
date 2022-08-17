@@ -16,7 +16,13 @@ This page lists options for naming and sensor identification.
 
 ## What are the observations?
 
-* tide height 
+* tide height
+* water temperature
+* wind speed
+* wind direction
+* air temperature
+* relative humidity
+* pressure (pressure, barometer, altimeter)
 
 ## Options
 
