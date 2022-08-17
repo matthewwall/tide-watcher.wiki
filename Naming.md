@@ -19,3 +19,17 @@ This page lists options for naming and sensor identification.
 
 * mixed case vs lower case
 * snake_case vs camelCase
+
+## Issues
+
+* what names for MQTT?
+* what names for database?
+* if names not the same, where does name mapping happen?
+
+* offsets, e.g., datum for the tide measurement
+* units - append to obs name, or only in meta data?
+* temperature vs rain (what is word for different types?)
+* for variables like rain, do you save accumulated or delta?
+
+* need a single meta file that explains information about the observations
+
