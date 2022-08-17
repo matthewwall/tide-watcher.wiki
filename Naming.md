@@ -10,6 +10,9 @@ This page lists options for naming and sensor identification.
 ## Which elements?
 
 * name of the observation, e.g., wind_speed
+* sensor identifier
+* location of sensor, e.g., lat, lon, altitude
+* sensor health, e.g., battery level, voltage, rf stats
 
 ## What are the observations?
 
