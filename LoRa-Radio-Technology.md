@@ -6,9 +6,10 @@ LoRa (for Long Range) is a proprietary radio modulation technique that achieves 
 ## LoRa Physical Layer Protocol
 The LoRa Modulation method is a form of spread-spectrum where symbols are transmitted using a series of *chirps*.  As the name implies, a chirp is a tone that ramps up or down in frequency.  Here's a graph of a single chirp:
 
-![LoRa Up-Chirp or a signal with an increasing frequency](http://www.sghoslya.com/p/lora-is-chirp-spread-spectrum.html)
+![LoRa Up-Chirp or a signal with an increasing frequency](https://3.bp.blogspot.com/-sbxiznl087c/WGTxuswYYwI/AAAAAAAAGXQ/W1prxu4XN1w0zAgG_USLgQDtq4FKd2dcACLcB/s1600/520px-Linear-chirp.svg.png)
 
-![A series of LoRa chirps or frequency ramps](https://www.google.com/imgres?imgurl=https%3A%2F%2F2.bp.blogspot.com%2F-6EaWfBhldww%2FWGTyLsaqeNI%2FAAAAAAAAGXY%2FpqA4r6zTq90gCZuMONuVF2oVdJCw2e8QQCLcB%2Fs1600%2FLoRa_Symbols_01.png&imgrefurl=http%3A%2F%2Fwww.sghoslya.com%2Fp%2Flora-is-chirp-spread-spectrum.html)
+And here is a LoRa packet, comprised of a series of symbols encoded with chirps, plotted with time on the horizontal axis and frequency on the vertical axis.
+![A series of LoRa chirps or frequency ramps](https://2.bp.blogspot.com/-6EaWfBhldww/WGTyLsaqeNI/AAAAAAAAGXY/pqA4r6zTq90gCZuMONuVF2oVdJCw2e8QQCLcB/s640/LoRa_Symbols_01.png)
 
 ## Parameters: Spreading factor and Bandwidth
 
