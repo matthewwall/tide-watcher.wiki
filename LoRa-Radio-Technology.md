@@ -3,6 +3,8 @@
 ## Introduction
 LoRa (for Long Range) is a proprietary radio modulation technique that achieves relatively long range, 2 - 10km, at a relatively low transmit power level of 20mW.  The LoRa protocol defines the physical and packet structure.  LoRaWAN is a higher level protocol built on top of LoRa that defines addressing, quality of service levels, provisioning, etc.  LoRaWAN is designed around hundreds to thousands of devices that are each transmitting short packets (10 - 50 bytes) at a rate of of tens to hundreds of packets per hour. [Reference](https://arxiv.org/pdf/1607.08011.pdf#:~:text=LoRaWAN%20is%20a%20network%20stack,of%20nodes%20deployed%20kilometers%20away)
 
+In the US, LoRa is permitted in the 900MHz ISM band and is also starting to be used in the unlicensed 2.4GHz band.
+
 ## LoRa Physical Layer Protocol
 The LoRa Modulation method is a form of spread-spectrum where symbols are transmitted using a series of *chirps*.  As the name implies, a chirp is a tone that ramps up or down in frequency.  Here's a graph of a single chirp:
 
@@ -12,6 +14,16 @@ A LoRa physical layer packet consists of eight preamble symbols, two synchroniza
 ![A series of LoRa chirps or frequency ramps](https://2.bp.blogspot.com/-6EaWfBhldww/WGTyLsaqeNI/AAAAAAAAGXY/pqA4r6zTq90gCZuMONuVF2oVdJCw2e8QQCLcB/s640/LoRa_Symbols_01.png)
 
 ## Parameters: Spreading factor and Bandwidth
+The LoRa physical layer is characterized by several parameters:
+
+Carrier Frequency - different carrier frequencies can be used to divide the 915MHz band into channels
+Bandwidth - options are typically 125K, 250k, or 500k Hz which defines the range of frequencies that the chirps ramp over.
+Spreading Factor - 
+  Here's an image showing the effect of changing the spreading factor:
+  ![Spectrogram of chirps with Spreading Factors ranging from 7 to 12](https://4.bp.blogspot.com/-c4caXVo-zuI/WGTx7K0etbI/AAAAAAAAGXU/nyvUa81OLIoTGopjDO3gnrHyCgsIyVktgCLcB/s1600/SF_Comparasion_7_12.png)
+Coding Rate
+
+
 
 ## Airtime Calculator
 [Airtime Calculator](https://www.thethingsnetwork.org/airtime-calculator)
