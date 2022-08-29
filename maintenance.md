@@ -1,9 +1,15 @@
-- monitoring tasks
-  - check for last data
+## Monitoring tasks
+  - check for latest data
   - check for data accuracy
-- maintenance tasks
-  - clean the rain bucket (once per quarter?)
-  - clean the water temperature sensor (once per year?)
-  - clean the camera lenses (every other year?)
-- troubleshooting
-  - when envoy loses connection to iss
+  - check for latest camera images
+  - check for available disk space
+  - check for running processes
+## Maintenance tasks
+  - clean the rain bucket (once per quarter)
+  - clean the water temperature sensor (once per year)
+  - clean the camera lenses (once per year)
+  - clean the ultrasonic sensor (once per year)
+## Troubleshooting
+  - data collection machine is not responding
+  - disk full
+  - envoy loses connection to iss
