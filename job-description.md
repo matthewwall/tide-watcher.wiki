@@ -4,7 +4,7 @@ Problem solving skills are the foremost requirement.  Although installation, con
 
 The work is not time consuming, but can be intense.  Installation of a single station typically requires one or two days.  Maintenance typically requires a few hours every few months.  Equipment and/or communication failures are infrequent, possibly once per year, and might require a few hours or a few days of work to resolve.  Timing of activities are often constrained by weather, site geography, and organizational logistics.
 
-These are the skills required to install and maintain a tide/weather station, and to integrate the data with downstream services.
+These are the skills, components, and protocols required to install and maintain a tide/weather station, and to integrate the data with downstream services.
 
 Low voltage electronics:
 * soldering
@@ -12,6 +12,12 @@ Low voltage electronics:
 * batteries
 * solar panels
 * power supplies
+
+Hardware:
+* anemometers
+* ultrasonic sensors
+* temperature sensors
+* network cameras
 
 Networks:
 * ethernet and power-over-ethernet
