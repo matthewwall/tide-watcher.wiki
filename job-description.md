@@ -10,10 +10,12 @@ Low voltage electronics:
 * batteries
 * solar panels
 * power supplies
+
 Networks:
 * ethernet and power-over-ethernet
 * wifi
 * LoRA
+
 Software:
 * linux
 * weewx
@@ -23,6 +25,7 @@ Software:
 * HTML
 * git
 * Python
+
 Data management:
 * statistics
 * data processing and pipelines
