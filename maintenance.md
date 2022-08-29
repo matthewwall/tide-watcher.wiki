@@ -5,7 +5,7 @@
   - check for available disk space
   - check for running processes
 ## Maintenance tasks
-  - clean the rain bucket (once per quarter)
+  - clean the rain bucket (once per year)
   - clean the water temperature sensor (once per year)
   - clean the camera lenses (once per year)
   - clean the ultrasonic sensor (once per year)
