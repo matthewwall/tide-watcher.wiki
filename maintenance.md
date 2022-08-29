@@ -11,5 +11,8 @@
   - clean the ultrasonic sensor (once per year)
 ## Troubleshooting
   - data collection machine is not responding
-  - disk full
+  - data aggregation machine is not responding
   - envoy loses connection to iss
+  - data collection process fails
+  - web site not updated
+  - disk full
