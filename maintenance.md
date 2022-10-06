@@ -16,3 +16,13 @@
   - data collection process fails
   - web site not updated
   - disk full
+
+## envoy loses connection to iss
+
+Reset the envoy by changing channel 1 then back:
+```
+sudo /etc/init.d/weewx-multi stop envoy
+sudo /opt/weewx/bin/wee_device /etc/weewx/envoy.conf --set-transmitter-type=1,1,1,1
+sudo /opt/weewx/bin/wee_device /etc/weewx/envoy.conf --set-transmitter-type=1,0
+sudo /etc/init.d/weewx-multi start envoy
+```
