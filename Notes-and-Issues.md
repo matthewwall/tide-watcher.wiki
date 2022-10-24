@@ -1,0 +1,1 @@
+1. We should allow for some parameters to be sent either as part of the station info channel or the observations channel. For example, a stationary station would provide location in the station info channel but a drifting buoy would provide lat/lon in the observations channel.
