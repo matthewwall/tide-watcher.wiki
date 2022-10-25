@@ -108,6 +108,26 @@ time (UTC)     | tempF | winddirection | speedMPH | gustMPH | rain 1hrin | rain 
 
 ##  PWS Weather
 ##  UK WOW
+
+When you set up a weather station on the WOW site, you provide information about the stations's location, make/model, etc.  You also provide information that helps determine related to the data quality for your station such as how/where the wind sensors are mounted, whether sensors have been calibrated within the past 10 years or not, etc.
+
+Once the stations is registered, you receive a station ID and an Authentication Key.
+
+You can then use the API to upload weather observation data:
+https://wow.metoffice.gov.uk/support/dataformats#automatic
+
+HTTP Request Types: GET or POST
+
+Example GET request:
+```
+http://wow.metoffice.gov.uk/automaticreading?siteid=123456&siteAuthenticationKey=654321
+  &dateutc=2011-02-02+10%3A32%3A55&winddir=230&windspeedmph=12&windgustmph=12&windgustdir=25
+  &humidity=90&dewptf=68.2&tempf=70&rainin=0&dailyrainin=5&baromin=29.1&soiltempf=25
+  &soilmoisture=25&visibility=25&softwaretype=weathersoftware1.0
+```
+
+
+
 ##  AWEKAS - Automatisches WEtterKArten System
 ##  Windy
 
