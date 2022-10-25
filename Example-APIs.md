@@ -1,26 +1,3 @@
-<!-----
-
-Yay, no errors, warnings, or alerts!
-
-Conversion time: 0.473 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β33
-* Mon Oct 24 2022 15:45:53 GMT-0700 (PDT)
-* Source doc: WeeWx API Examples
------>
-
-
-
 ## Weather Underground
 
 [https://support.weather.com/s/article/PWS-Upload-Protocol?language=en_US](https://support.weather.com/s/article/PWS-Upload-Protocol?language=en_US)
@@ -89,6 +66,7 @@ Example:
 ##  Citizen Weather Observer Program - CWOP
 
 [http://www.wxqa.com/](http://www.wxqa.com/)
+[http://pond1.gladstonefamily.net/aprswxnet.html](http://pond1.gladstonefamily.net/aprswxnet.html)
 
 [http://www.findu.com/citizenweather/citizenweather.html](http://www.findu.com/citizenweather/citizenweather.html)
 
@@ -103,17 +81,10 @@ Communication protocol: WebSocket
 
 #CWOP / APRS Parameters
 
-
     APRS_HOST = 'cwop.aprs.net'
-
-
     APRS_PORT = 14580
-
-
     APRS_USER = 'your DW ID (like EW7667 for our station)'
-
-
-    APRS_PASS = '-1'
+    APRS_PASS = '*****'
     CALLSIGN = 'your DW ID (like EW7667 for our station)'
     STATION_TYPE = 'IOTWeatherPi'
     ELEVATION = 630 # meters above sea-level
