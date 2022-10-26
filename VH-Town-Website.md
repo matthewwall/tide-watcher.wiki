@@ -1,4 +1,4 @@
-Options for integrating data into the town web site.
+This is a description of options for distributing weather and tide data using the Vinalhaven town web site.
 
 There are three types of data to distribute:
 * current conditions
