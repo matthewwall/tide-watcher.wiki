@@ -40,7 +40,7 @@ Forecast<br/>
 
 ## Option B: publish to existing services
 
-Perhaps the easiest destinations for the data are Weather Underground and Twitter.  These are well established and fairly well known, and there are uploaders for each in the `weewx` software.
+Perhaps the easiest destinations for the data are Weather Underground and Twitter.  Uploads to weather underground and posts to twitter would be made by the weather station computer.
 
 Integration with the town web site consists of creating links in the town web site to the weather underground and twitter pages.
 
