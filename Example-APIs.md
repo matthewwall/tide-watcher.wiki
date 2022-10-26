@@ -107,6 +107,9 @@ time (UTC)     | tempF | winddirection | speedMPH | gustMPH | rain 1hrin | rain 
 
 
 ##  PWS Weather
+Update Rate: Max Update Rate:  once per minute
+
+
 ##  UK WOW
 
 When you set up a weather station on the WOW site, you provide information about the stations's location, make/model, etc.  You also provide information that helps determine related to the data quality for your station such as how/where the wind sensors are mounted, whether sensors have been calibrated within the past 10 years or not, etc.
