@@ -13,7 +13,13 @@ This is a draft specification for the protocol for posting and receiving weather
 **sensor**  A sensor is a data source
 * identifier
 * description
+* observation_list - list of observations provided by this sensor
+
+**observation** An observation is a single metric
+* identifier
+* description
 * units
+
 
 ## Endpoints
 
