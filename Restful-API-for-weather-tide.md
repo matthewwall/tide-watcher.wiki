@@ -37,7 +37,7 @@ PUT /stations/<station_id>/sensors/<sensor_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>
 
 # manage observations on a single sensor
-PUT /stations/<station_id>/sensors/<sensor_id>/observations
+POST /stations/<station_id>/sensors/<sensor_id>/observations
 GET /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
 PUT /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
@@ -53,6 +53,9 @@ GET /sensors/<sensor_id>/history
 GET /observations/<observation_id>/current
 GET /observations/<observation_id>/history
 ```
+
+* TODO: how to move sensor from one station to another?
+* TODO: should it be possible to move observations from one sensor to another
 
 ## Authentication/Authorization
 
