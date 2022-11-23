@@ -24,20 +24,34 @@ This is a draft specification for the protocol for posting and receiving weather
 ## Endpoints
 
 ```
+# manage stations
 PUT /stations
 GET /stations/<station_id>
 POST /stations/<station_id>
 DELETE /stations/<station_id>
 
+# manage sensors on a single station
 PUT /stations/<station_id>/sensors
 GET /stations/<station_id>/sensors/<sensor_id>
 POST /stations/<station_id>/sensors/<sensor_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>
 
+# manage observations on a single sensor
+PUT /stations/<station_id>/sensors/<sensor_id>/observations
+GET /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+POST /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+DELETE /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+
+# add/update multiple observations
+POST /stations/<station_id>/observations
+
+# read current and historical data
 GET /stations/<station_id>/current
 GET /stations/<station_id>/history
 GET /sensors/<sensor_id>/current
 GET /sensors/<sensor_id>/history
+GET /observations/<observation_id>/current
+GET /observations/<observation_id>/history
 ```
 
 ## Authentication/Authorization
