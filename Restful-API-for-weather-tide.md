@@ -20,8 +20,20 @@ This is a draft specification for the protocol for posting and receiving weather
 ## Endpoints
 
 ```
-POST
-GET
+PUT /stations
+GET /stations/<station_id>
+POST /stations/<station_id>
+DELETE /stations/<station_id>
+
+PUT /stations/<station_id>/sensors
+GET /stations/<station_id>/sensors/<sensor_id>
+POST /stations/<station_id>/sensors/<sensor_id>
+DELETE /stations/<station_id>/sensors/<sensor_id>
+
+GET /stations/<station_id>/current
+GET /stations/<station_id>/history
+GET /sensors/<sensor_id>/current
+GET /sensors/<sensor_id>/history
 ```
 
 ```
