@@ -15,8 +15,6 @@ This is a draft specification for the protocol for posting and receiving weather
 * description
 * units
 
-## Authentication/Authorization
-
 ## Endpoints
 
 ```
@@ -35,6 +33,8 @@ GET /stations/<station_id>/history
 GET /sensors/<sensor_id>/current
 GET /sensors/<sensor_id>/history
 ```
+
+## Authentication/Authorization
 
 ## References
 
