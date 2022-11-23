@@ -1,9 +1,36 @@
 This is a draft specification for the protocol for posting and receiving weather and tide data.
 
-* station
-* sensor
+## Components
 
-line protocol
+**station**  A station is composed of zero or more sensors.  Each station is described by its properties.
+* identifier - unique identifier, assigned by the server when the station is created
+* description
+* latitude - decimal degrees
+* longitude - decimal degrees
+* altitude - measured relative to sea level
+* sensor_list - list of sensor identifiers for the sensors associated with this station
+
+**sensor**  A sensor is a data source
+* identifier
+* description
+* units
+
+## Authentication/Authorization
+
+## Endpoints
+
+```
+POST
+GET
+```
+
+```
+/v1.0/
+```
+
+## References
+
+The line protocol is used by Influx.
 ```
 // v1
 // https://docs.influxdata.com/influxdb/v1.8/write_protocols/line_protocol_reference/
@@ -16,14 +43,4 @@ weather,location=us-midwest temperature=82 1465839830100400200
 
 // Example
 myMeasurement,tag1=value1,tag2=value2 fieldKey="fieldValue" 1556813561098000000
-
-```
-
-```
-POST
-GET
-```
-
-```
-/v1.0/
 ```
