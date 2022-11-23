@@ -54,6 +54,8 @@ GET /observations/<observation_id>/current
 GET /observations/<observation_id>/history
 ```
 
+* TODO: document return codes and values
+* TODO: document payload contents
 * TODO: how to move sensor from one station to another?
 * TODO: should it be possible to move observations from one sensor to another
 
