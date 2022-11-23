@@ -30,6 +30,12 @@ GET
 
 ## References
 
+The REST API tutorial has a lot of practical information about designing a RESTful interface:
+
+https://www.restapitutorial.com/
+
+https://github.com/tfredrich/RestApiTutorial.com/raw/master/media/RESTful%20Best%20Practices-v1_2.pdf
+
 The line protocol is used by Influx.
 ```
 // v1
