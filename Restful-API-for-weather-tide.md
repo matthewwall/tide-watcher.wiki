@@ -56,6 +56,8 @@ GET /observations/<observation_id>/history
 
 ## Authentication/Authorization
 
+TODO
+
 ## Examples
 
 What does this look like for a basic tide station?
