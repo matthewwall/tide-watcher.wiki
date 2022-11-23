@@ -56,6 +56,16 @@ GET /observations/<observation_id>/history
 
 ## Authentication/Authorization
 
+## Examples
+
+What does this look like for a basic tide station?
+
+What does this look like for a tide station with weather observations?
+
+What does this look like for a tide station with water temperatures?
+
+What does this look like for a water quality station?
+
 ## References
 
 ### REST API tutorial
