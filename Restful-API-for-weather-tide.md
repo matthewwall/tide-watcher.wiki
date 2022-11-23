@@ -36,10 +36,6 @@ GET /sensors/<sensor_id>/current
 GET /sensors/<sensor_id>/history
 ```
 
-```
-/v1.0/
-```
-
 ## References
 
 ### REST API tutorial
