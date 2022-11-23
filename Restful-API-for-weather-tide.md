@@ -25,25 +25,25 @@ This is a draft specification for the protocol for posting and receiving weather
 
 ```
 # manage stations
-PUT /stations
+POST /stations
 GET /stations/<station_id>
-POST /stations/<station_id>
+PUT /stations/<station_id>
 DELETE /stations/<station_id>
 
 # manage sensors on a single station
-PUT /stations/<station_id>/sensors
+POST /stations/<station_id>/sensors
 GET /stations/<station_id>/sensors/<sensor_id>
-POST /stations/<station_id>/sensors/<sensor_id>
+PUT /stations/<station_id>/sensors/<sensor_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>
 
 # manage observations on a single sensor
 PUT /stations/<station_id>/sensors/<sensor_id>/observations
 GET /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
-POST /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+PUT /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
 
 # add/update multiple observations
-POST /stations/<station_id>/observations
+PUT /stations/<station_id>/observations
 
 # read current and historical data
 GET /stations/<station_id>/current
