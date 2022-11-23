@@ -19,6 +19,7 @@ This is a draft specification for the protocol for posting and receiving weather
 * identifier
 * description
 * units
+* datum
 
 
 ## Endpoints
@@ -56,8 +57,6 @@ GET /observations/<observation_id>/history
 
 * TODO: document return codes and values
 * TODO: document payload contents
-* TODO: how to move sensor from one station to another?
-* TODO: should it be possible to move observations from one sensor to another
 
 ## Authentication/Authorization
 
@@ -65,13 +64,30 @@ TODO
 
 ## Examples
 
+How to create a station?
+
+How to create sensors on a station?
+
+How to create observations?
+
+How to update observations on a sensor?  station?
+
 What does this look like for a basic tide station?
 
 What does this look like for a tide station with weather observations?
 
 What does this look like for a tide station with water temperatures?
 
+What does this look like for a station with observations at multiple water depths?
+
 What does this look like for a water quality station?
+
+## Outstanding issues
+
+* How to track moving stations?  
+* How to move sensor from one station to another?
+* Should it be possible to move observations from one sensor to another
+* How to describe datums?  Should datum be in the observation?  sensor?  station?  Perhaps make the observation relative first to observation info, if it exists.  If not, then percolate up to sensor or station.
 
 ## References
 
