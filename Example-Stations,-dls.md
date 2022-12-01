@@ -1,5 +1,5 @@
-# Examples of Sensor Stations we want to support
-(just listing these for now and then we can come with a smaller set of representative examples)
+# Examples of Sensor Stations we want to support.
+(just listing these parameters for now and then we can come with a smaller set of representative examples)
 
 1. Water Level Sensor connecting over LoRa to RPi that uploads data
 2. Several Water Level Sensors all connecting via LoRa to a single RPi
@@ -31,7 +31,7 @@
 
 
 ## Station/Sensor Vertical Positions
-1. Known distance above or below MLLW
+1. Known distance above or below a vertical datum
 2. Know distance above or below water surface
 
 
