@@ -2,25 +2,48 @@ This is a draft specification for the protocol for posting and receiving weather
 
 ## Components
 
-**station**  A station is composed of zero or more sensors.  Each station is described by its properties.
+Each component has attributes, some of which are required, some of which are optional, depending on the component.
+
+### station
+
+A station is composed of zero or more sensors.  Each station is described by its properties.
 * identifier - unique identifier, assigned by the server when the station is created
 * description
 * latitude - decimal degrees
 * longitude - decimal degrees
-* altitude - measured relative to sea level
+* altitude - measured relative to a common datum, e.g., "mean sea level" (MSL)
 * sensor_list - list of sensor identifiers for the sensors associated with this station
 
-**sensor**  A sensor is a data source
+### sensor
+
+A sensor is a collection of observations.
 * identifier
 * description
 * observation_list - list of observations provided by this sensor
 
-**observation** An observation is a single metric
+### observation
+
+An observation is a single metric.
 * identifier
 * description
 * units
 * datum
 
+### units
+
+The unit architecture is designed primarily to capture information that belongs with each observation, but also to make basic conversions and display of units easy. It is not designed to provide dimensional analysis, arbitrary conversions, and indications of compatibility. 
+
+A `unit` can be associated with each observation.  These include `foot`, `meter`, `degree_C`, etc.  By convention, units are specified in the singular form, e.g., `meter` not `meters`.
+
+A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit system might consist of `meter`, `degree_C`, and `km_per_hour`, whereas an `IMPERIAL` unit system might consist of `foot`, `degree_F`, and `mile_per_hour`.
+
+### datum
+
+A `datum` is used to characterize an observation.
+
+### time
+
+Timestamps are stored as UTC values.
 
 ## Endpoints
 
