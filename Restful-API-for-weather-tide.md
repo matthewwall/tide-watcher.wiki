@@ -1,6 +1,6 @@
 This is a draft specification for the protocol for posting and receiving weather and tide data.  This is a RESTful API that should work with any number of backends, whether that be influxdb, postgres+timeseries, postgres+influxdb, or something else.
 
-The primary goal is to provide a destination for data from tide stations, river water quality stations, estuary monitoring systems, weather stations, air quality monitors, and other environmental monitoring systems.
+The primary goal is to provide a destination for data from environmental monitoring systems such as tide stations, river water quality stations, estuary monitoring systems, weather stations, and air quality monitors.
 
 ## Components
 
@@ -13,10 +13,10 @@ A station is composed of zero or more sensors.  Each station is described by its
 * identifier - unique identifier, assigned by the server when the station is created
 * name
 * description
-* latitude - decimal degrees
-* longitude - decimal degrees
-* altitude - measured relative to a datum
-* altitude_datum - reference datum for the altitude, e.g., "mean sea level" (MSL)
+* latitude - decimal degrees, can refer to an observation if the station is mobile
+* longitude - decimal degrees, can refer to an observation if the station is mobile
+* altitude - measured relative to a datum, can refer to an observation if the station is mobile
+* altitude_datum - reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88
 * sensor_list - list of sensor identifiers for the sensors associated with this station
 
 ### sensor
@@ -30,7 +30,9 @@ A sensor is a collection of observations.  A sensor may be moved from one statio
 
 Examples: 
 * An `anemometer` sensor that reports two observations, `wind_speed` and `wind_direction`
-* An ultrasonic tide sensor that reports two observations, `range` and `air_temperature`
+* A radar `tide_sensor` that reports two observations, `range` and `air_temperature`
+* An ultrasonic `tide_sensor` that reports one observation, `range`
+* An all-in-one weather instrument cluster that reports `temperature`, `humidity`, `pressure`, `rainfall`, `windspeed`, `winddir`
 
 ### observation
 
@@ -42,7 +44,11 @@ An observation represents a single metric.  An observation includes the history 
 * units
 * datum
 
-Examples: `outTemp`, `water_depth`, `barometer`
+Examples: 
+* `water_temperature` measured in degree Celsius at 1 meter below the station elevation
+* `outTemp` measured in degree Fahrenheit
+* `water_depth` measured in centimeters relative to mean low tide for location x
+* `barometer` measured in inches of mercury
 
 ### units
 
@@ -50,7 +56,9 @@ The unit architecture is designed primarily to capture information that belongs 
 
 A `unit` can be associated with each observation.  These include `foot`, `meter`, `degree_C`, etc.  By convention, units are specified in the singular form, e.g., `meter` not `meters`.
 
-A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit system might consist of `meter`, `degree_C`, and `km_per_hour`, whereas an `IMPERIAL` unit system might consist of `foot`, `degree_F`, and `mile_per_hour`.
+A `unit_category` defines which units are associated with a type of measurement.  For example, `foot`, `meter`, and `centimeter` could be in the category `group_elevation`, whereas `degree_C` and `degree_F` would be in the category `group_temperature`.
+
+A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit system might consist of `meter`, `degree_C`, and `km_per_hour`, an `IMPERIAL` unit system might consist of `foot`, `degree_F`, and `mile_per_hour`, and a `SAILING` unit system might consist of `meter`, `degree_C`, and `knot`.
 
 ### datum
 
@@ -306,6 +314,8 @@ What does this look like for a water quality station?
 * How to handle PUT of same values?  Does this overwrite existing with new values, or does it fail?  If the latter, then you must delete then insert.  Doing a PUT of exactly the same will be a no-op.  Doing a PUT with mostly the same but just one change is a fail.
 
 * Do queries using id or name.  Applies to either a GET or a PUT.  In a PUT, must be disambiguated in the 'measurement', e.g., use observation_id or station_name.sensor_name.observation_name, depending on uniqueness of the name(s) in each context.
+
+* Need to formalize the types of observations, i.e., absolute (e.g., temperature), period (e.g., rainfall), relative (e.g., tide height)
 
 ## References
 
