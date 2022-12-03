@@ -306,9 +306,21 @@ https://www.restapitutorial.com/
 
 https://github.com/tfredrich/RestApiTutorial.com/raw/master/media/RESTful%20Best%20Practices-v1_2.pdf
 
-### line protocol
+### Authentication methods
 
-The line protocol is used by Influx.
+* HTTP Basic Authentication
+* JSON Web Tokens (JWT)
+* OAuth
+
+https://swagger.io/docs/specification/authentication/
+
+https://connexion.readthedocs.io/en/latest/security.html
+
+https://restfulapi.net/security-essentials/
+
+### Influx line protocol
+
+The influx line protocol is used to insert/update timeseries data points.
 ```
 // v1
 // https://docs.influxdata.com/influxdb/v1.8/write_protocols/line_protocol_reference/
@@ -322,3 +334,12 @@ weather,location=us-midwest temperature=82 1465839830100400200
 // Example
 myMeasurement,tag1=value1,tag2=value2 fieldKey="fieldValue" 1556813561098000000
 ```
+
+### NOAA guidance
+
+From Jamie Carter:
+
+Units: The final observed water level measurements should be reported as heights in meters to three decimal places (i.e., 0.001 m). Decimal feet are fine too, but metric seems to be the preferred unit
+
+Datum: All heights shall be referenced to station datum and shall be referenced to UTC. Station datum is an arbitrary point below the lowest predicted water level. You could certainly use whatever makes sense for most purposes (NAVD88, MLLW, NAD83) but there is a slight benefit to utilizing a "station datum" that ties the reference for measurement to a bench mark. By setting the station datum to be several meters below the primary benchmark (e.g., 10m below the BEANS mark on Vinalhaven), all of the measurements and associated tidal averages will be positive, which can help avoid any confusion. I can help establish that datum for Vinalhaven now that I've done a couple of surveys there. For other locations we'd have to do the survey.
+
