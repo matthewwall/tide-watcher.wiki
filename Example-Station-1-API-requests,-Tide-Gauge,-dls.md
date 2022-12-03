@@ -12,7 +12,7 @@
       "longitude": -69.0064,
       "altitude": 3.2,
       "tide datum": "MLLW",
-      "units": "feet",
+      "unit": "foot",
       "stationary": true,
       "sensors": ["Ultrasonic", "Radar"],
       "ancillary data": ["VoltsBattery", "VoltsSolar", "RSSI", "MessageCount", "internalTemperature",],
