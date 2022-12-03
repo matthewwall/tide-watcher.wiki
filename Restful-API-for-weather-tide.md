@@ -10,6 +10,7 @@ Each component has attributes, some of which are required, some of which are opt
 
 A station is composed of zero or more sensors.  Each station is described by its properties.  A station does not have to be in a fixed location; stations may move over time.
 
+Attributes include:
 * identifier - unique identifier, assigned by the server when the station is created
 * name
 * description
@@ -23,6 +24,7 @@ A station is composed of zero or more sensors.  Each station is described by its
 
 A sensor is a collection of observations.  A sensor may be moved from one station to another.
 
+Attributes include:
 * identifier - unique identifier, assigned when the sensor is created
 * name
 * description
@@ -38,6 +40,7 @@ Examples:
 
 An observation represents a single metric.  An observation includes the history of all data for the observation.
 
+Attributes include:
 * identifier - unique identifier, assigned when the observation is created
 * name
 * description
