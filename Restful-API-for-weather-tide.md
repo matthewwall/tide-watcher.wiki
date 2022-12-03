@@ -47,29 +47,76 @@ Timestamps are stored as UTC values.
 
 ## Endpoints
 
-```
-# manage stations
-POST /stations
-GET /stations/<station_id>
-PUT /stations/<station_id>
-DELETE /stations/<station_id>
+### manage stations
 
-# manage sensors on a single station
-POST /stations/<station_id>/sensors
+```
+# create a station
+POST /stations
+required:
+return:
+  - unauthorized
+  - station info for new station, including identifier
+{ "station_id": "1234567890", ... }
+```
+```
+# get station information
+GET /stations/<station_id>
+return:
+  - unauthorized
+  - unknown station_id
+  - station info
+{ "station_id": "1234567890", ... }
+```
+```
+# modify station information
+PUT /stations/<station_id>
+return:
+  - unauthorized
+  - unknown station_id
+  - station info
+{ "station_id": "1234567890", ... }
+```
+```
+# delete a station
+DELETE /stations/<station_id>
+return:
+  - unauthorized
+  - unknown station_id
+  - station deleted
+```
+
+### manage sensors
+
+Each sensor is associated with a station, so a station identifier must be specified when the sensor is created.
+
+```
+# create a sensor
+POST /sensors
+required:
+  - station_id
+```
+
+```
 GET /stations/<station_id>/sensors/<sensor_id>
 PUT /stations/<station_id>/sensors/<sensor_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>
+```
 
-# manage observations on a single sensor
+### manage observations
+```
 POST /stations/<station_id>/sensors/<sensor_id>/observations
 GET /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
 PUT /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+```
 
-# add/update multiple observations
+### add/update multiple observations
+```
 PUT /stations/<station_id>/observations
+```
 
-# read current and historical data
+### read current and historical data
+```
 GET /stations/<station_id>/current
 GET /stations/<station_id>/history
 GET /sensors/<sensor_id>/current
