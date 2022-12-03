@@ -231,9 +231,26 @@ return:
   - 200 [{ "observation_id": "1234567890" }, { "observation_id": "1234567890" }]
 ```
 
-### add/update multiple observations
+Add data to a single observation
 ```
-PUT /stations/<station_id>/observations
+PUT /observations/<observation_id>/values
+require:
+  - values in line format
+return:
+  - 401
+  - 404
+  - 200
+```
+
+Add data to multiple observations
+```
+PUT /values
+require:
+  - values with observation_id for each
+return:
+  - 401
+  - 404
+  - 200 { "num_values": "x" }
 ```
 
 ### read current and historical data
@@ -245,9 +262,6 @@ GET /sensors/<sensor_id>/history
 GET /observations/<observation_id>/current
 GET /observations/<observation_id>/history
 ```
-
-* TODO: document return codes and values
-* TODO: document payload contents
 
 ## Authentication/Authorization
 
