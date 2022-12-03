@@ -255,7 +255,7 @@ return:
 
 ### read current and historical data
 
-Get values for a station, sensor, or observation
+Get values for a station, sensor, or observation.  Use the query string to select time ranges.  If nothing specified, return set of current values.
 ```
 GET /stations/<station_id>/values
 GET /sensors/<sensor_id>/values
@@ -263,7 +263,7 @@ GET /observations/<observation_id>/values
 return:
   - 401
   - 404
-  - 200 [{ "observation_id": [v1, v2, v3, ...] }, { "observation_id": [v1, v2, v3, ...] }
+  - 200 [{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }, { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
 ```
 
 ## Authentication/Authorization
@@ -294,7 +294,7 @@ What does this look like for a water quality station?
 
 * How to track moving stations?  Should lat/lon/altitude be observations?  That would imply that the 'sensor' construct is optional.  Or perhaps a station should have a 'locator' sensor, and that contains the lat/lon/altitude observations.
 
-* How to specify 
+* How to specify data aggregation?  Probably should support any historical granularity on the server.  One server might retain *every* data point, whereas another server might aggregate data the older it gets.  But how is this reflected in the client api?
 
 ## References
 
