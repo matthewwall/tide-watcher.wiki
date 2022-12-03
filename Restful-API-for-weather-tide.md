@@ -17,17 +17,25 @@ A station is composed of zero or more sensors.  Each station is described by its
 ### sensor
 
 A sensor is a collection of observations.
+
 * identifier
 * description
 * observation_list - list of observations provided by this sensor
 
+Examples: 
+* An `anemometer` sensor that reports two observations, `wind_speed` and `wind_direction`
+* An ultrasonic tide sensor that reports two observations, `range` and `air_temperature`
+
 ### observation
 
-An observation is a single metric.
+An observation represents a single metric.  An observation includes the history of all data for the observation.
+
 * identifier
 * description
 * units
 * datum
+
+Examples: `outTemp`, `water_depth`, `barometer`
 
 ### units
 
@@ -104,17 +112,39 @@ return:
 
 Each sensor is associated with a station, so a station identifier must be specified when the sensor is created.
 
+Create a sensor
 ```
-# create a sensor
 POST /sensors
 required:
   - station_id
+return:
+  - 401
+  - 200 { "sensor_id": "1234567890", ... }
 ```
 
+Get sensor information
 ```
+GET /sensors/<sensor_id>
 GET /stations/<station_id>/sensors/<sensor_id>
+
+GET /stations/<station_id>/sensors
+```
+
+Modify sensor information
+```
+PUT /sensors/<sensor_id>
 PUT /stations/<station_id>/sensors/<sensor_id>
+```
+
+Delete a sensor
+```
+DELETE /sensors/<sensor_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>
+```
+
+Delete all sensors for a station
+```
+DELETE /stations/<station_id>/sensors
 ```
 
 ### manage observations
