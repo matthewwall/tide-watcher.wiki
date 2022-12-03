@@ -1,4 +1,6 @@
-This is a draft specification for the protocol for posting and receiving weather and tide data.
+This is a draft specification for the protocol for posting and receiving weather and tide data.  This is a RESTful API that should work with any number of backends, whether that be influxdb, postgres+timeseries, postgres+influxdb, or something else.
+
+The primary goal is to provide a destination for data from tide stations, river water quality stations, estuary monitoring systems, weather stations, air quality monitors, and other environmental monitoring systems.
 
 ## Components
 
