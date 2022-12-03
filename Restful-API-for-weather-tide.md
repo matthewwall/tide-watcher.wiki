@@ -6,7 +6,7 @@ Each component has attributes, some of which are required, some of which are opt
 
 ### station
 
-A station is composed of zero or more sensors.  Each station is described by its properties.
+A station is composed of zero or more sensors.  Each station is described by its properties.  A station does not have to be in a fixed location; stations may move over time.
 
 * identifier - unique identifier, assigned by the server when the station is created
 * description
@@ -18,7 +18,7 @@ A station is composed of zero or more sensors.  Each station is described by its
 
 ### sensor
 
-A sensor is a collection of observations.
+A sensor is a collection of observations.  A sensor may be moved from one station to another.
 
 * identifier - unique identifier, assigned when the sensor is created
 * description
@@ -49,7 +49,7 @@ A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit syst
 
 ### datum
 
-A `datum` is used to characterize an observation that is relative.
+A `datum` is used to characterize an observation that is relative.  An observation may define its own datum.  If no datum is specified for an observation, then the datum for the sensor is used.  If the sensor does not define a datum, then the station datum will be used.
 
 ### time
 
@@ -254,13 +254,16 @@ return:
 ```
 
 ### read current and historical data
+
+Get values for a station, sensor, or observation
 ```
-GET /stations/<station_id>/current
-GET /stations/<station_id>/history
-GET /sensors/<sensor_id>/current
-GET /sensors/<sensor_id>/history
-GET /observations/<observation_id>/current
-GET /observations/<observation_id>/history
+GET /stations/<station_id>/values
+GET /sensors/<sensor_id>/values
+GET /observations/<observation_id>/values
+return:
+  - 401
+  - 404
+  - 200 [{ "observation_id": [v1, v2, v3, ...] }, { "observation_id": [v1, v2, v3, ...] }
 ```
 
 ## Authentication/Authorization
@@ -289,10 +292,9 @@ What does this look like for a water quality station?
 
 ## Outstanding issues
 
-* How to track moving stations?  
-* How to move sensor from one station to another?
-* Should it be possible to move observations from one sensor to another
-* How to describe datums?  Should datum be in the observation?  sensor?  station?  Perhaps make the observation relative first to observation info, if it exists.  If not, then percolate up to sensor or station.
+* How to track moving stations?  Should lat/lon/altitude be observations?  That would imply that the 'sensor' construct is optional.  Or perhaps a station should have a 'locator' sensor, and that contains the lat/lon/altitude observations.
+
+* How to specify 
 
 ## References
 
