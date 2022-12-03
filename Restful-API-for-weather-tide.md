@@ -105,7 +105,7 @@ DELETE /stations/<station_id>
 return:
   - 401
   - 404
-  - 200 { "station_id": "1234567890" }
+  - 200 [{ "station_id": "1234567890" }]
 ```
 
 ### manage sensors
@@ -115,8 +115,9 @@ Each sensor is associated with a station, so a station identifier must be specif
 Create a sensor
 ```
 POST /sensors
+POST /stations/<station_id>/sensors
 required:
-  - station_id
+  - station_id, either in URL or payload
 return:
   - 401
   - 200 { "sensor_id": "1234567890", ... }
@@ -126,25 +127,45 @@ Get sensor information
 ```
 GET /sensors/<sensor_id>
 GET /stations/<station_id>/sensors/<sensor_id>
+return:
+  - 401
+  - 404
+  - 200 { "sensor_id": "1234567890", ... }
 
 GET /stations/<station_id>/sensors
+return:
+  - 401
+  - 404
+  - 200 [{ "sensor_id": "1234567890", ... }, { "sensor_id": "1234567890", ... }]
 ```
 
 Modify sensor information
 ```
 PUT /sensors/<sensor_id>
 PUT /stations/<station_id>/sensors/<sensor_id>
+return:
+  - 401
+  - 404
+  - 200 { "sensor_id": "1234567890", ... }
 ```
 
 Delete a sensor
 ```
 DELETE /sensors/<sensor_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>
+return:
+  - 401
+  - 404
+  - 200 [{ "sensor_id": "1234567890" }]
 ```
 
 Delete all sensors for a station
 ```
 DELETE /stations/<station_id>/sensors
+return:
+  - 401
+  - 404
+  - 200 [{ "sensor_id": "1234567890" }, { "sensor_id": "1234567890" }]
 ```
 
 ### manage observations
