@@ -9,6 +9,7 @@ Each component has attributes, some of which are required, some of which are opt
 A station is composed of zero or more sensors.  Each station is described by its properties.  A station does not have to be in a fixed location; stations may move over time.
 
 * identifier - unique identifier, assigned by the server when the station is created
+* name
 * description
 * latitude - decimal degrees
 * longitude - decimal degrees
@@ -21,6 +22,7 @@ A station is composed of zero or more sensors.  Each station is described by its
 A sensor is a collection of observations.  A sensor may be moved from one station to another.
 
 * identifier - unique identifier, assigned when the sensor is created
+* name
 * description
 * observation_list - list of observations provided by this sensor
 
@@ -33,6 +35,7 @@ Examples:
 An observation represents a single metric.  An observation includes the history of all data for the observation.
 
 * identifier - unique identifier, assigned when the observation is created
+* name
 * description
 * units
 * datum
@@ -299,6 +302,8 @@ What does this look like for a water quality station?
 * How to handle anemometer height when it is different from rain bucket or station?
 
 * How to handle PUT of same values?  Does this overwrite existing with new values, or does it fail?  If the latter, then you must delete then insert.  Doing a PUT of exactly the same will be a no-op.  Doing a PUT with mostly the same but just one change is a fail.
+
+* Do queries using id or name.  Applies to either a GET or a PUT.  In a PUT, must be disambiguated in the 'measurement', e.g., use observation_id or station_name.sensor_name.observation_name, depending on uniqueness of the name(s) in each context.
 
 ## References
 
