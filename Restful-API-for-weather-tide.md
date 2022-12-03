@@ -49,8 +49,8 @@ Timestamps are stored as UTC values.
 
 ### manage stations
 
+Create a station
 ```
-# create a station
 POST /stations
 required:
 return:
@@ -58,8 +58,9 @@ return:
   - station info for new station, including identifier
 { "station_id": "1234567890", ... }
 ```
+
+Get station information
 ```
-# get station information
 GET /stations/<station_id>
 return:
   - unauthorized
@@ -67,8 +68,9 @@ return:
   - station info
 { "station_id": "1234567890", ... }
 ```
+
+Modify station information
 ```
-# modify station information
 PUT /stations/<station_id>
 return:
   - unauthorized
@@ -76,8 +78,9 @@ return:
   - station info
 { "station_id": "1234567890", ... }
 ```
+
+Delete a station
 ```
-# delete a station
 DELETE /stations/<station_id>
 return:
   - unauthorized
