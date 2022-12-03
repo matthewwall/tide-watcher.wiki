@@ -296,6 +296,8 @@ What does this look like for a water quality station?
 
 * How to specify data aggregation?  Probably should support any historical granularity on the server.  One server might retain *every* data point, whereas another server might aggregate data the older it gets.  But how is this reflected in the client api?
 
+* How to handle anemometer height when it is different from rain bucket or station?
+
 ## References
 
 ### REST API tutorial
