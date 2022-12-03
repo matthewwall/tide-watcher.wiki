@@ -7,18 +7,20 @@ Each component has attributes, some of which are required, some of which are opt
 ### station
 
 A station is composed of zero or more sensors.  Each station is described by its properties.
+
 * identifier - unique identifier, assigned by the server when the station is created
 * description
 * latitude - decimal degrees
 * longitude - decimal degrees
-* altitude - measured relative to a common datum, e.g., "mean sea level" (MSL)
+* altitude - measured relative to a datum
+* altitude_datum - reference datum for the altitude, e.g., "mean sea level" (MSL)
 * sensor_list - list of sensor identifiers for the sensors associated with this station
 
 ### sensor
 
 A sensor is a collection of observations.
 
-* identifier
+* identifier - unique identifier, assigned when the sensor is created
 * description
 * observation_list - list of observations provided by this sensor
 
@@ -30,7 +32,7 @@ Examples:
 
 An observation represents a single metric.  An observation includes the history of all data for the observation.
 
-* identifier
+* identifier - unique identifier, assigned when the observation is created
 * description
 * units
 * datum
@@ -47,7 +49,7 @@ A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit syst
 
 ### datum
 
-A `datum` is used to characterize an observation.
+A `datum` is used to characterize an observation that is relative.
 
 ### time
 
@@ -57,7 +59,7 @@ Timestamps are stored as UTC values.
 
 Each request results in an HTTP status code as the response code, and a JSON payload as the response body.
 
-These returns apply to all endpoints:
+Return codes include:
 
 ```
 200 ok
@@ -114,8 +116,8 @@ Each sensor is associated with a station, so a station identifier must be specif
 
 Create a sensor
 ```
-POST /sensors
 POST /stations/<station_id>/sensors
+POST /sensors
 required:
   - station_id, either in URL or payload
 return:
@@ -125,8 +127,8 @@ return:
 
 Get sensor information
 ```
-GET /sensors/<sensor_id>
 GET /stations/<station_id>/sensors/<sensor_id>
+GET /sensors/<sensor_id>
 return:
   - 401
   - 404
@@ -141,8 +143,8 @@ return:
 
 Modify sensor information
 ```
-PUT /sensors/<sensor_id>
 PUT /stations/<station_id>/sensors/<sensor_id>
+PUT /sensors/<sensor_id>
 return:
   - 401
   - 404
@@ -151,8 +153,8 @@ return:
 
 Delete a sensor
 ```
-DELETE /sensors/<sensor_id>
 DELETE /stations/<station_id>/sensors/<sensor_id>
+DELETE /sensors/<sensor_id>
 return:
   - 401
   - 404
@@ -169,11 +171,64 @@ return:
 ```
 
 ### manage observations
+
+An observation is associated with a sensor.
+
+Create an observation
 ```
 POST /stations/<station_id>/sensors/<sensor_id>/observations
+POST /observations
+required:
+  - station_id, either in URL or payload
+return:
+  - 401
+  - 200 { "observation_id": "1234567890", ... }
+```
+
+Get observation information
+```
 GET /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+GET /observations/<observation_id>
+return:
+  - 401
+  - 404
+  - 200 { "observation_id": "1234567890", ... }
+
+GET /stations/<station_id>/sensors/<sensor_id>/observations
+GET /sensors/<sensor_id>/observations
+return:
+  - 401
+  - 404
+  - 200 [{ "observation_id": "1234567890", ... }, { "observation_id": "1234567890", ... }]
+```
+
+Modify observation information
+```
 PUT /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+PUT /observations/<observation_id>
+return:
+  - 401
+  - 404
+  - 200 { "observation_id": "1234567890", ... }
+```
+
+Delete a sensor
+```
 DELETE /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+DELETE /observations/<observation_id>
+return:
+  - 401
+  - 404
+  - 200 [{ "observation_id": "1234567890" }]
+```
+
+Delete all observations for a sensor
+```
+DELETE /sensor/<sensor_id>/observations
+return:
+  - 401
+  - 404
+  - 200 [{ "observation_id": "1234567890" }, { "observation_id": "1234567890" }]
 ```
 
 ### add/update multiple observations
