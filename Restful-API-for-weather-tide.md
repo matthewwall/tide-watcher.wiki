@@ -298,6 +298,8 @@ What does this look like for a water quality station?
 
 * How to handle anemometer height when it is different from rain bucket or station?
 
+* How to handle PUT of same values?  Does this overwrite existing with new values, or does it fail?  If the latter, then you must delete then insert.  Doing a PUT of exactly the same will be a no-op.  Doing a PUT with mostly the same but just one change is a fail.
+
 ## References
 
 ### REST API tutorial
