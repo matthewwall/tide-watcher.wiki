@@ -77,7 +77,7 @@ json payload:
 ]
 ```
 
-use the UUID for the sensor
+use the UUID for the sensor, single line
 ```
 Type: POST
 Endpoint: example.com/tideAPI/observations
@@ -87,19 +87,19 @@ json payload:
 ]
 ```
 
-use the UUID for the sensor
+use the UUID for the sensor, multiple lines
 ```
 Type: POST
 Endpoint: example.com/tideAPI/observations
 json payload:
 [
-    "a3035a58-f536-4124-9851-045d2b8exxxx.mnLv=3.520 1556813561098000000"
-    "a3035a58-f536-4124-9851-045d2b8exxxx.sdLv=0.052 1556813561098000000"
-    "a3035a58-f536-4124-9851-045d2b8exxxx.nOut=17 1556813561098000000"
+    "a3035a58-f536-4124-9851-045d2b8exxxx mnLv=3.520 1556813561098000000"
+    "a3035a58-f536-4124-9851-045d2b8exxxx sdLv=0.052 1556813561098000000"
+    "a3035a58-f536-4124-9851-045d2b8exxxx nOut=17 1556813561098000000"
 ]
 ```
 
-dot-delimited fully qualified
+fully qualified using station UUID
 ```
 Type: POST
 Endpoint: example.com/tideAPI/observations
@@ -109,7 +109,7 @@ json payload:
 ]
 ```
 
-dot-delimited fully qualified using names
+fully qualified using names
 ```
 Type: POST
 Endpoint: example.com/tideAPI/observations
