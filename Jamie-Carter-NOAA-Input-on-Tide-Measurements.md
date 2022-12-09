@@ -1,1 +1,14 @@
-waiting content
+> My recommendations, based on guidance from NOAA CO-OPS, OCS, and NWS, are as follows.
+>
+>* Units: The final observed water level measurements should be reported as heights in meters to three decimal places (i.e., 0.001 m). Decimal feet are fine too, but metric seems to be the preferred unit.
+>
+>* Datum: All heights shall be referenced to station datum and shall be referenced to UTC. Station datum is an arbitrary point below the lowest predicted water level. You could certainly use whatever makes sense for most purposes (NAVD88, MLLW, NAD83) but there is a slight benefit to utilizing a "station datum" that ties the reference for measurement to a bench mark. By setting the station datum to be several meters below the primary benchmark (e.g., 10m below the BEANS mark on Vinalhaven), all of the measurements and associated tidal averages will be positive, >* which can help avoid any confusion. I can help establish that datum for Vinalhaven now that I've done a couple of surveys there. For other locations we'd have to do the survey.
+>* Default sample rate: I think the default sampling rate should be 1 per second
+>* Data reduction: There are a few different data processing algorithms in use for different sensor configurations and intents. See the "Measurement Algorithm" column in this [document](https://tidesandcurrents.noaa.gov/publications/CO-OPS_Measurement_Spec.pdf). Bottom line is that I think the data should be summarized for every six minutes or tenth of an hour (:00, :06, :12, etc), with the 181 or 369 one-second samples centered on those times. This is the recommended algorithm for the microwave radar sensor.
+359 one-second water level samples centered on each tenth of an hour are averaged, a three standard deviation outlier rejection test applied, the mean and standard deviation are recalculated and reported along with the number of outliers. Note - Tsunami Ready stations also send 6 - 1 minute average water level measurements per 6-minute Tx.
+>
+> I like the idea of the two-channel transmissions, one with the 6-minute data with heights referenced to Station Datum and times referenced to UTC, and channel with the station metadata. I assume the station metadata would include the relationships between the sensor elevation, the station datum, and NAVD88 or some other measured datum.
+>
+>Given the potential to monitor information related to higher frequency waves, I think offering an optional third channel that transmits higher frequency data (6 - 1 minute averages plus standard deviations and number of outliers) might be useful. I assume that would come with a power consumption trade-off so we might not want that to be the default, but having the option would be nice.
+>
+>Lastly, take a look at the sample file formatting requirements for contract deliverables. [Pages 43-45](https://nauticalcharts.noaa.gov/publications/docs/standards-and-requirements/specs/HSSD_2022.pdf) include some examples.
