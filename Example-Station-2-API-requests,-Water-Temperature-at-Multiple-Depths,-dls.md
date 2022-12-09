@@ -1,8 +1,11 @@
-## Create a Station
+# Example API Requests for the a Tethered Floating Water Temperature with sensors at multiple depths
 
+## Create Station
+    Type: POST
+    Endpoint: example.com/tideAPI/stations
+    json payload:
 
-
-`    {
+    {
         "name": "BelfastKelpForestTemperatures",
         "description": "Tethered Water Temperatures at Multiple Depths at the Belfast Kelp Forest Project",
         "latitude": 44.4260,
@@ -45,4 +48,46 @@
                 "value_type": "float"
             }
         }
-    }`    
+    }
+
+### Response
+
+    responseCode = "201",
+    description = "Successfully created station",
+    content = {@Content(
+            mediaType = "application/json",
+            {"uuid": "de09999e-947f-4d4a-8f20-0f8fc38fd001"}
+        )}
+
+
+
+### Sample Observation
+    Type: POST
+    Endpoint: example.com/tideAPI/observations
+    json payload:
+    [
+        "WaterTemps,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
+    ]
+
+### Sample Batch Observations
+    Type: POST
+    Endpoint: example.com/tideAPI/observations
+    json payload:
+
+    [
+        "WaterTemps,uuid=de09999e-947f-4d4a-8f20-0f8fc38fd001 wT0m=8.3,wT2m=7.2,wT4m=7.1,vBat=4.85 1556813561098000000 \n
+         WaterTemps,uuid=de09999e-947f-4d4a-8f20-0f8fc38fd001 wT0m=8.2,wT2m=7.2,wT4m=7.0 1556813561120000000 "
+    ]
+
+### Alternate Batch Observations
+    Type: POST
+    Endpoint: example.com/tideAPI/observations
+    json payload:
+
+    {
+        uuid: de09999e-947f-4d4a-8f20-0f8fc38fd001,
+        obs: [
+        "WaterTemp,wT0m=8.3,wT2m=7.2,wT4m=7.1,vBat=4.85 1556813561098000000",
+         WaterTemp,wT0m=8.2,wT2m=7.2,wT4m=7.0 1556813561120000000"
+        ]
+    }   
