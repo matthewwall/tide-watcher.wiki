@@ -107,6 +107,16 @@ json payload:
 ]
 ```
 
+dot-delimited fully qualified using names
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+     "bouy436.WaterLevel.mnLv=3.520 1556813561098000000"
+]
+```
+
 ### Sample Batch Observations
     Type: POST
     Endpoint: example.com/tideAPI/observations
