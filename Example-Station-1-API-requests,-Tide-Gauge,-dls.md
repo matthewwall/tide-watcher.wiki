@@ -1,11 +1,9 @@
 # Example API Requests for the Belfast Tide Gauge with Radar and Ultrasonic sensors
 
 ## Create Station
-  ##### Type: POST
-  ##### Endpoint: example.com/tideAPI/stations
-  ##### json payload:
-
-    
+    Type: POST
+    Endpoint: example.com/tideAPI/stations
+    json payload:  
     {
         "name": "Belfast City Dock Tide Gauge",
         "description": "Custom-built tide gauge with Maxbotix ultrasonic sensor",
@@ -50,7 +48,6 @@
 
 
 ### Response
-
     responseCode = "201",
     description = "Successfully created station",
     content = {@Content(
@@ -59,17 +56,17 @@
         )}
   
 ### Sample Observation
-  ##### Type: POST
-  ##### Endpoint: example.com/tideAPI/observations
-  ##### json payload:
+    Type: POST
+    Endpoint: example.com/tideAPI/observations
+    json payload:
     [
         "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
     ]
 
 ### Sample Batch Observations
-    ##### Type: POST
-  ##### Endpoint: example.com/tideAPI/observations
-  ##### json payload:
+    Type: POST
+    Endpoint: example.com/tideAPI/observations
+    json payload:
     [
         "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
         "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20" mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
