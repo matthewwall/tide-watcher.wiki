@@ -56,12 +56,56 @@
         )}
   
 ### Sample Observation
-    Type: POST
-    Endpoint: example.com/tideAPI/observations
-    json payload:
-    [
-        "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
-    ]
+
+comma-delimited
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+    "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
+]
+```
+
+dot-delimited
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+     "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
+]
+```
+
+use the UUID for the sensor
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+    "a3035a58-f536-4124-9851-045d2b8exxxx mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
+]
+```
+
+use the UUID for the observation
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+    "a3035a58-f536-4124-9851-045dyyyy=3.520 1556813561098000000"
+]
+```
+
+dot-delimited fully qualified
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+     "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel.mnLv=3.520 1556813561098000000"
+]
+```
 
 ### Sample Batch Observations
     Type: POST
