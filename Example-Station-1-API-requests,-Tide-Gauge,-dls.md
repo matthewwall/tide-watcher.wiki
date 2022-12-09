@@ -99,23 +99,13 @@ json payload:
 ]
 ```
 
-use the UUID for the observation
-```
-Type: POST
-Endpoint: example.com/tideAPI/observations
-json payload:
-[
-    "a3035a58-f536-4124-9851-045dyyyy=3.520 1556813561098000000"
-]
-```
-
 dot-delimited fully qualified
 ```
 Type: POST
 Endpoint: example.com/tideAPI/observations
 json payload:
 [
-     "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel.mnLv=3.520 1556813561098000000"
+     "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel mnLv=3.520 1556813561098000000"
 ]
 ```
 
@@ -125,7 +115,7 @@ Type: POST
 Endpoint: example.com/tideAPI/observations
 json payload:
 [
-     "bouy436.WaterLevel.mnLv=3.520 1556813561098000000"
+     "bouy436.WaterLevel mnLv=3.520 1556813561098000000"
 ]
 ```
 
@@ -154,32 +144,4 @@ json payload:
     ]
 }
 ```
-
-If station 'bouy364' has only one sensor with observations 'mnLv', 'sdLv', and 'nOut':
-```
-Type: POST
-Endpoint: example.com/tideAPI/observations
-json payload:
-{
-    "values" : [
-        "bouy364 mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
-        "bouy364 mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
-    ]
-}
-```
-
-Specify the sensor for 'mnLv', 'sdLv', and 'nOut' separate from each measurement:
-```
-Type: POST
-Endpoint: example.com/tideAPI/observations
-json payload:
-{
-    "context" : "bouy364.WaterLevel",
-    "values" : [
-        "mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
-        "mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
-    ]
-}
-```
-
 
