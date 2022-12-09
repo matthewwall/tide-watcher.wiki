@@ -87,6 +87,18 @@ json payload:
 ]
 ```
 
+use the UUID for the sensor
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+    "a3035a58-f536-4124-9851-045d2b8exxxx.mnLv=3.520 1556813561098000000"
+    "a3035a58-f536-4124-9851-045d2b8exxxx.sdLv=0.052 1556813561098000000"
+    "a3035a58-f536-4124-9851-045d2b8exxxx.nOut=17 1556813561098000000"
+]
+```
+
 use the UUID for the observation
 ```
 Type: POST
@@ -118,11 +130,56 @@ json payload:
 ```
 
 ### Sample Batch Observations
-    Type: POST
-    Endpoint: example.com/tideAPI/observations
-    json payload:
-    [
-        "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
-        "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20" mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+[
+    "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
+    "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20" mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
+]
+```
+
+Fully-qualified by name:
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+{
+    "values" : [
+        "bouy364.WaterLevel mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
+        "bouy213.WaterLevel mnLv=3.200,sdLv=0.060,nOut=23 1556813561098000000",
+        "bouy364.WaterLevel mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000",
+        "bouy213.WaterLevel mnLv=3.500,sdLv=0.039,nOut=10 1556813561120000000"
     ]
+}
+```
+
+If station 'bouy364' has only one sensor with observations 'mnLv', 'sdLv', and 'nOut':
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+{
+    "values" : [
+        "bouy364 mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
+        "bouy364 mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
+    ]
+}
+```
+
+Specify the sensor for 'mnLv', 'sdLv', and 'nOut' separate from each measurement:
+```
+Type: POST
+Endpoint: example.com/tideAPI/observations
+json payload:
+{
+    "context" : "bouy364.WaterLevel",
+    "values" : [
+        "mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
+        "mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
+    ]
+}
+```
+
 
