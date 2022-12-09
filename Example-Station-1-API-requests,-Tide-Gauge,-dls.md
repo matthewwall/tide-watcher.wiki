@@ -1,23 +1,53 @@
 # Example API Requests for the Belfast Tide Gauge with Radar and Ultrasonic sensors
 
 ## Create Station
-### POST
-###endpoint: example.com/tideAPI/stations
-### json payload:
+  ##### Type: POST
+  ##### Endpoint: example.com/tideAPI/stations
+  ##### json payload:
 
+    
     {
-      "name": "Belfast City Dock Tide Gauge",
-      "description":"Custom-built tide gauge with radar and Maxbotix ultrasonic sensor",
-      "latitude": 44.4259,
-      "longitude": -69.0064,
-      "altitude": 3.2,
-      "tide datum": "MLLW",
-      "unit": "foot",
-      "stationary": true,
-      "sensors": ["Ultrasonic", "Radar"],
-      "ancillary data": ["VoltsBattery", "VoltsSolar", "RSSI", "MessageCount", "internalTemperature",],
-      # **include a translation table from long sensor/data fields to short names for transmission**
+        "name": "Belfast City Dock Tide Gauge",
+        "description": "Custom-built tide gauge with Maxbotix ultrasonic sensor",
+        "latitude": 44.4259,
+        "longitude": -69.0064,
+        "altitude": 3.2,
+        "vertical_benchmark": "NAVD88",
+        "vertical_datum_offset": -5,
+        "vertical_datum_offset_unit": "meter",
+        "firmware_version": "1.2.1",
+        "stationary": true,
+        "sensors": {
+            "waterLev": {
+                "description": "Ultrasonic Water Level Height",
+                "unit": "meter",
+                "value type": "float",
+                "measurements": {
+                    "mnLv": {
+                        "description": "mean water level"
+                    },
+                    "sdLv": {
+                        "description": "mean water level"
+                    },
+                    "nOut": {
+                        "description": "number of outiers",
+                        "value_type": "integer"
+                    }
+                }
+            },
+            "vbat": {
+                "description": "Battery Voltage",
+                "unit": "volts",
+                "value_type": "float"
+            },
+            "iTmp": {
+                "description": "Internal Temperature",
+                "unit": "celsius",
+                "value_type": "float"
+            }
+        }
     }
+`
 
 ### Response
 
@@ -28,3 +58,20 @@
             {"uuid": "a3035a58-f536-4124-9851-045d2b8eb20d"}
         )}
   
+### Sample Observation
+  ##### Type: POST
+  ##### Endpoint: example.com/tideAPI/observations
+  ##### json payload:
+    [
+        "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
+    ]
+
+### Sample Batch Observations
+    ##### Type: POST
+  ##### Endpoint: example.com/tideAPI/observations
+  ##### json payload:
+    [
+        "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
+        "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20" mnLv=3.532,sdLv=0.048,nOut=12 1556813561120000000"
+    ]
+
