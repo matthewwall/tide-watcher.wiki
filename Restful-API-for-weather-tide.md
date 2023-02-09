@@ -117,7 +117,10 @@ POST /stations
 **Examples**
 
 ```shell
-#curl -i --silent -X 
+$ curl -u tide:tide -i --silent -X POST -H Content-type:application/json -d \
+>  '{...}' \
+>  'http://localhost:5000/api/v1/stations'
+
 { "station_id": "1234567890", ... }
 ```
 
@@ -138,7 +141,8 @@ GET /stations/<station_id>
 **Examples**
 
 ```shell
-#curl -i --silent -X 
+$ curl -i --silent -X GET http://localhost:5000/api/v1/stations/1234567890
+
 { "station_id": "1234567890", ... }
 ```
 
@@ -170,7 +174,10 @@ PUT /stations/<station_id>
 **Examples**
 
 ```shell
-#curl -i --silent -X 
+$ curl -u tide:tide -i --silent -X PUT -H Content-type:application/json -d \
+>  '{...}' \
+>  'http://localhost:5000/api/v1/stations'
+
 { "station_id": "1234567890", ... }
 ```
 
@@ -183,14 +190,15 @@ DELETE /stations/<station_id>
 
 | *Status* | *Meaning* |
 |:---|:---|
-|  200 | Success |
+| 200 | Success |
 | 401 | Unauthorized |
 | 404 | Station not found |
 
 **Examples**
 
 ```shell
-#curl -i --silent -X 
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/1234567890
+
 [{ "station_id": "1234567890" }]
 ```
 
