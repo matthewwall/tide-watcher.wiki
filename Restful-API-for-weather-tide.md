@@ -100,12 +100,12 @@ POST /stations
 
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
-| name | |
-| description | |
-| latitude | decimal degrees, can refer to an observation if the station is mobile |
-| longitude | decimal degrees, can refer to an observation if the station is mobile |
-| altitude | measured relative to a datum, can refer to an observation if the station is mobile |
-| altitude_datum | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
+| name | string | |
+| description | string | |
+| latitude | float | decimal degrees, can refer to an observation if the station is mobile |
+| longitude | float | decimal degrees, can refer to an observation if the station is mobile |
+| altitude | float | measured relative to a datum, can refer to an observation if the station is mobile |
+| altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 
@@ -152,12 +152,12 @@ PUT /stations/<station_id>
 
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
-| name | |
-| description | |
-| latitude | decimal degrees, can refer to an observation if the station is mobile |
-| longitude | decimal degrees, can refer to an observation if the station is mobile |
-| altitude | measured relative to a datum, can refer to an observation if the station is mobile |
-| altitude_datum | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
+| name | string | |
+| description | string | |
+| latitude | float | decimal degrees, can refer to an observation if the station is mobile |
+| longitude | float | decimal degrees, can refer to an observation if the station is mobile |
+| altitude | float | measured relative to a datum, can refer to an observation if the station is mobile |
+| altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 
