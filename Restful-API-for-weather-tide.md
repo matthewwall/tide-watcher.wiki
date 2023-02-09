@@ -77,53 +77,104 @@ Each request results in an HTTP status code as the response code, and a JSON pay
 
 Return codes include:
 
-```
-200 ok
-201 created
-400 bad request
-401 unauthorized
-403 forbidden
-404 not found
-405 method not allowed
-429 too many requests
-```
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | ok |
+| 201 | created |
+| 400 | bad request |
+| 401 | unauthorized |
+| 403 | forbidden |
+| 404 | not found |
+| 405 | method not allowed |
+| 429 | too many requests |
 
 ### manage stations
 
-Create a station
+## Create a station
+
 ```
 POST /stations
-required:
-return:
-  - 401
-  - 200 { "station_id": "1234567890", ... }
 ```
 
-Get station information
+**Parameters**
+
+| *Name* | *Type* | *Description * |
+|:---|:---|:---|
+
+**Response code**
+
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+
+**Examples**
+
+```shell
+#curl -i --silent -X 
+{ "station_id": "1234567890", ... }
+```
+
+## Get station information
+
 ```
 GET /stations/<station_id>
-return:
-  - 401
-  - 404
-  - 200 { "station_id": "1234567890", ... }
 ```
 
-Modify station information
+**Response code**
+
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Station not found |
+
+**Examples**
+
+```shell
+#curl -i --silent -X 
+{ "station_id": "1234567890", ... }
+```
+
+## Modify station information
+
 ```
 PUT /stations/<station_id>
-return:
-  - 401
-  - 404
-  - 200 { "station_id": "1234567890", ... }
 ```
 
-Delete a station
+**Response code**
+
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Station not found |
+
+**Examples**
+
+```shell
+#curl -i --silent -X 
+{ "station_id": "1234567890", ... }
+```
+
+## Delete a station
 ```
 DELETE /stations/<station_id>
-return:
-  - 401
-  - 404
-  - 200 [{ "station_id": "1234567890" }]
+```
+
+**Response code**
+
+| *Status* | *Meaning* |
+|:---|:---|
+|  200 | Success |
+| 401 | Unauthorized |
+| 404 | Station not found |
+
+**Examples**
+
+```shell
+#curl -i --silent -X 
+[{ "station_id": "1234567890" }]
 ```
 
 ### manage sensors
