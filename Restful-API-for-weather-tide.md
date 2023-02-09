@@ -98,8 +98,14 @@ POST /stations
 
 **Parameters**
 
-| *Name* | *Type* | *Description * |
+| *Name* | *Type* | *Description* |
 |:---|:---|:---|
+| name | |
+| description | |
+| latitude | decimal degrees, can refer to an observation if the station is mobile |
+| longitude | decimal degrees, can refer to an observation if the station is mobile |
+| altitude | measured relative to a datum, can refer to an observation if the station is mobile |
+| altitude_datum | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 
@@ -141,6 +147,17 @@ GET /stations/<station_id>
 ```
 PUT /stations/<station_id>
 ```
+
+**Parameters**
+
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| name | |
+| description | |
+| latitude | decimal degrees, can refer to an observation if the station is mobile |
+| longitude | decimal degrees, can refer to an observation if the station is mobile |
+| altitude | measured relative to a datum, can refer to an observation if the station is mobile |
+| altitude_datum | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 
