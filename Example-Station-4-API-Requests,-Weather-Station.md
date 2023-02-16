@@ -29,7 +29,7 @@
             {"uuid": "a3035a58-f536-4124-9851-045d2bfa732"}
         )}
 
-## Create Sensors
+## Create A Sensor
     Type: POST
     Endpoint: example.com/api/v1.0/sensors
     json payload:  
@@ -67,7 +67,7 @@
 comma-delimited
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/api/v1.0/observations
 json payload:
 [
     "Wind, station=a3035a58-f536-4124-9851-045d2b8eb20d ws=6.4,wd=175 1556813561098000000"
@@ -77,7 +77,7 @@ json payload:
 dot-delimited
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/api/v1.0/observations
 json payload:
 [
      "a3035a58-f536-4124-9851-045d2b8eb20d.Wind ws=6.4,wd=175 1556813561098000000"
