@@ -540,15 +540,23 @@ $ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
 
 ### Read current and historical values
 
-Get values for a station, sensor, or observation.  Use the query to select a time range.  If no time range specified, return set of current values.
+Get values for a station, sensor, or observation.  Use the query to select a time range.  If no time range specified, return set of current values.  If only a start time is specified, use the current time as the end time.
 ```
 GET /stations/<station_id>/values
 GET /sensors/<sensor_id>/values
 GET /observations/<observation_id>/values
 ```
-Query string:
+Query string for specifying a time range:
 ```
-[?start=YYYYmmdd[HHMMSS[.fff]][&end=YYYYmmdd[HHMMSS[.fff]]]
+?start=<time_value>[&end=<time_value>]
+```
+Acceptable time formats:
+```
+YYYYmmdd[HHMMSS[.fff]]
+1d
+1h
+1m
+1s
 ```
 
 **Parameters**
@@ -557,8 +565,8 @@ Query string:
 | station_id | string | |
 | sensor_id | string | |
 | observation_id | string | |
-| start | string | YYYYmmdd[HHMMSS[.fff] |
-| end | string | YYYYmmdd[HHMMSS[.fff] |
+| start | string | a <time_value> |
+| end | string | a <time_value> |
 
 **Response code**
 | *Status* | *Meaning* |
@@ -568,18 +576,24 @@ Query string:
 | 404 | Not found |
 
 **Examples**
-```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345?start=YYYYmmddHHMMSS&end=YYYYmmddHHMMSS
-
-{ "observation_id": v1 }
-```
+Get the latest value for an observation:
 ```shell
 $ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345
+{ "observation_id": [ (t1,v1) ] }
+```
+Get data for an observation for a specified time range:
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345?start=YYYYmmddHHMMSS&end=YYYYmmddHHMMSS
 
 { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
 ```
 ```shell
 $ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345
+
+{ [{ "observation_id": [ (t1,v1) ] }, { "observation_id": [ (t1,v1) ] }
+```
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345?start=8h
 
 { [{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }, { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }] }
 ```
