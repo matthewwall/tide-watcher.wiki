@@ -6,6 +6,15 @@ The primary goal is to provide a destination for data from environmental monitor
 
 Each component has attributes, some of which are required, some of which are optional, depending on the component.
 
+### location
+
+A location specifies where an object is located.
+
+* latitude - decimal degrees, can refer to an observation if the station is mobile
+* longitude - decimal degrees, can refer to an observation if the station is mobile
+* altitude - measured relative to a datum, can refer to an observation if the station is mobile
+* altitude_datum - reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88
+
 ### station
 
 A station is composed of zero or more sensors.  Each station is described by its properties.  A station does not have to be in a fixed location; stations may move over time.
@@ -14,20 +23,18 @@ Attributes include:
 * identifier - unique identifier, assigned by the server when the station is created
 * name
 * description
-* latitude - decimal degrees, can refer to an observation if the station is mobile
-* longitude - decimal degrees, can refer to an observation if the station is mobile
-* altitude - measured relative to a datum, can refer to an observation if the station is mobile
-* altitude_datum - reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88
+* location
 * sensor_list - list of sensor identifiers for the sensors associated with this station
 
 ### sensor
 
-A sensor is a collection of observations.  A sensor may be moved from one station to another.
+A sensor is a collection of zero or more observations.  A sensor may be moved from one station to another.  A sensor may include a location; if no location is defined, then the location of the sensor is inherited from its station.
 
 Attributes include:
 * identifier - unique identifier, assigned when the sensor is created
 * name
 * description
+* location (optional)
 * observation_list - list of observations provided by this sensor
 
 Examples: 
@@ -38,14 +45,14 @@ Examples:
 
 ### observation
 
-An observation represents a single metric.  An observation includes the history of all data for the observation.
+An observation represents a single metric.  Each observation has units.  An observation includes the history of all data for the observation.
 
 Attributes include:
 * identifier - unique identifier, assigned when the observation is created
 * name
 * description
 * units
-* datum
+* location
 
 Examples: 
 * `water_temperature` measured in degree Celsius at 1 meter below the station elevation
@@ -55,7 +62,7 @@ Examples:
 
 ### units
 
-The unit architecture is designed primarily to capture information that belongs with each observation, but also to make basic conversions and display of units easy. It is not designed to provide dimensional analysis, arbitrary conversions, and indications of compatibility. 
+The unit architecture is designed to capture information that belongs with each observation, but also to make basic conversions and display of units easy. It is not designed to provide dimensional analysis, arbitrary conversions, and indications of compatibility. 
 
 A `unit` can be associated with each observation.  These include `foot`, `meter`, `degree_C`, etc.  By convention, units are specified in the singular form, e.g., `meter` not `meters`.
 
@@ -63,9 +70,9 @@ A `unit_category` defines which units are associated with a type of measurement.
 
 A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit system might consist of `meter`, `degree_C`, and `km_per_hour`, an `IMPERIAL` unit system might consist of `foot`, `degree_F`, and `mile_per_hour`, and a `SAILING` unit system might consist of `meter`, `degree_C`, and `knot`.
 
-### datum
+### location
 
-A `datum` is used to characterize an observation that is relative.  An observation may define its own datum.  If no datum is specified for an observation, then the datum for the sensor is used.  If the sensor does not define a datum, then the station datum will be used.
+A `location` is used to characterize an observation that is relative.  An observation may define its own location.  If no location is specified for an observation, then the location for the sensor is used.  If the sensor does not define a location, then the station location will be used.
 
 ### time
 
