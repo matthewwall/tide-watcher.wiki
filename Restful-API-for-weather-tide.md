@@ -88,16 +88,14 @@ Return codes include:
 | 405 | method not allowed |
 | 429 | too many requests |
 
-### manage stations
+## Manage Stations
 
-## Create a station
-
+### Create a station
 ```
 POST /stations
 ```
 
 **Parameters**
-
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
 | name | string | |
@@ -108,14 +106,12 @@ POST /stations
 | altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
-
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
 | 401 | Unauthorized |
 
 **Examples**
-
 ```shell
 $ curl -u tide:tide -i --silent -X POST -H Content-type:application/json -d \
 >  '{...}' \
@@ -124,14 +120,12 @@ $ curl -u tide:tide -i --silent -X POST -H Content-type:application/json -d \
 { "station_id": "1234567890", ... }
 ```
 
-## Get station information
-
+### Get station information
 ```
 GET /stations/<station_id>
 ```
 
 **Response code**
-
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
@@ -139,21 +133,18 @@ GET /stations/<station_id>
 | 404 | Station not found |
 
 **Examples**
-
 ```shell
 $ curl -i --silent -X GET http://localhost:5000/api/v1/stations/1234567890
 
 { "station_id": "1234567890", ... }
 ```
 
-## Modify station information
-
+### Modify station information
 ```
 PUT /stations/<station_id>
 ```
 
 **Parameters**
-
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
 | name | string | |
@@ -164,7 +155,6 @@ PUT /stations/<station_id>
 | altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
-
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
@@ -172,7 +162,6 @@ PUT /stations/<station_id>
 | 404 | Station not found |
 
 **Examples**
-
 ```shell
 $ curl -u tide:tide -i --silent -X PUT -H Content-type:application/json -d \
 >  '{...}' \
@@ -181,13 +170,12 @@ $ curl -u tide:tide -i --silent -X PUT -H Content-type:application/json -d \
 { "station_id": "1234567890", ... }
 ```
 
-## Delete a station
+### Delete a station
 ```
 DELETE /stations/<station_id>
 ```
 
 **Response code**
-
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
@@ -195,155 +183,321 @@ DELETE /stations/<station_id>
 | 404 | Station not found |
 
 **Examples**
-
 ```shell
 $ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/1234567890
 
 [{ "station_id": "1234567890" }]
 ```
 
-### manage sensors
+
+## Manage Sensors
 
 Each sensor is associated with a station, so a station identifier must be specified when the sensor is created.
 
-Create a sensor
+### Create a sensor
 ```
 POST /stations/<station_id>/sensors
-POST /sensors
-required:
-  - station_id, either in URL or payload
-return:
-  - 401
-  - 200 { "sensor_id": "1234567890", ... }
 ```
 
-Get sensor information
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| station_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Station not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X POST http://localhost:5000/api/v1/stations/1234567890/sensors
+
+{ "station_id": "1234567890", ... }
 ```
-GET /stations/<station_id>/sensors/<sensor_id>
+
+### Get sensor information
+```
 GET /sensors/<sensor_id>
-return:
-  - 401
-  - 404
-  - 200 { "sensor_id": "1234567890", ... }
-
-GET /stations/<station_id>/sensors
-return:
-  - 401
-  - 404
-  - 200 [{ "sensor_id": "1234567890", ... }, { "sensor_id": "1234567890", ... }]
 ```
 
-Modify sensor information
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| sensor_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Sensor not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/sensors/1234567890
+
+{ "sensor_id": "1234567890", ... }
 ```
-PUT /stations/<station_id>/sensors/<sensor_id>
+
+### Modify sensor information
+```
 PUT /sensors/<sensor_id>
-return:
-  - 401
-  - 404
-  - 200 { "sensor_id": "1234567890", ... }
 ```
 
-Delete a sensor
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| sensor_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Sensor not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/sensors/1234567890
+
+{ "sensor_id": "1234567890", ... }
 ```
-DELETE /stations/<station_id>/sensors/<sensor_id>
+
+### Delete a sensor
+```
 DELETE /sensors/<sensor_id>
-return:
-  - 401
-  - 404
-  - 200 [{ "sensor_id": "1234567890" }]
 ```
 
-Delete all sensors for a station
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| sensor_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Sensor not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/sensors/01234567890
+
+{ "sensor_id": "1234567890", ... }
+```
+
+### Delete all sensors for a station
 ```
 DELETE /stations/<station_id>/sensors
-return:
-  - 401
-  - 404
-  - 200 [{ "sensor_id": "1234567890" }, { "sensor_id": "1234567890" }]
 ```
 
-### manage observations
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| station_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Station not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/1234567890/sensors
+
+{ "station_id": "1234567890", ... }
+```
+
+
+
+
+
+## Manage Observations
 
 An observation is associated with a sensor.
 
-Create an observation
+
+### Create an observation
 ```
-POST /stations/<station_id>/sensors/<sensor_id>/observations
-POST /observations
-required:
-  - station_id, either in URL or payload
-return:
-  - 401
-  - 200 { "observation_id": "1234567890", ... }
+POST /sensors/<sensor_id>/observations
 ```
 
-Get observation information
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| sensor_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Sensor not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X POST http://localhost:5000/api/v1/sensors/<sensor_id>/observations
+
+{ "observation_id": "1234567890", ... }
 ```
-GET /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+
+## Get observation information
+```
 GET /observations/<observation_id>
-return:
-  - 401
-  - 404
-  - 200 { "observation_id": "1234567890", ... }
-
-GET /stations/<station_id>/sensors/<sensor_id>/observations
-GET /sensors/<sensor_id>/observations
-return:
-  - 401
-  - 404
-  - 200 [{ "observation_id": "1234567890", ... }, { "observation_id": "1234567890", ... }]
 ```
 
-Modify observation information
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| observation_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Observation not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observation/<observation_id>
+
+{ "observation_id": "1234567890", ... }
 ```
-PUT /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+
+### Modify observation information
+```
 PUT /observations/<observation_id>
-return:
-  - 401
-  - 404
-  - 200 { "observation_id": "1234567890", ... }
 ```
 
-Delete a sensor
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| observation_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Observation not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/<observation_id>
+
+{ "observation_id": "1234567890", ... }
 ```
-DELETE /stations/<station_id>/sensors/<sensor_id>/observations/<observation_id>
+
+### Delete an observation
+```
 DELETE /observations/<observation_id>
-return:
-  - 401
-  - 404
-  - 200 [{ "observation_id": "1234567890" }]
 ```
 
-Delete all observations for a sensor
-```
-DELETE /sensor/<sensor_id>/observations
-return:
-  - 401
-  - 404
-  - 200 [{ "observation_id": "1234567890" }, { "observation_id": "1234567890" }]
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| observation_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Observation not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/observations/<observation_id>
+
+{ "observation_id": "1234567890", ... }
 ```
 
-Add data to a single observation
+### Delete all observations for a sensor
+```
+DELETE /sensors/<sensor_id>/observations
+```
+
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| sensor_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Sensor not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/sensor/<sensor_id>/observations
+
+{ "observation_id": "1234567890", ... }
+```
+
+### Add data to a single observation
 ```
 PUT /observations/<observation_id>/values
-require:
-  - values in line format
-return:
-  - 401
-  - 404
-  - 200
 ```
 
-Add data to multiple observations
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| observation_id | string | |
+| values | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Observation not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/observations/<observation_id>/values
+
+{ "xxx": "1234567890", ... }
+```
+
+## Modify station information
 ```
 PUT /values
-require:
-  - values with observation_id for each
-return:
-  - 401
-  - 404
-  - 200 { "num_values": "x" }
 ```
+
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| values | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 400 | Bad Request |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
+
+{ "xxx": "1234567890", ... }
+```
+
+
+
+
+
+
+
 
 ### read current and historical data
 
