@@ -525,17 +525,9 @@ $ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/
 
 TODO
 
-## Examples
+## Scenarios
 
-How to create a station?
-
-How to create sensors on a station?
-
-How to create observations?
-
-How to update observations on a sensor?  station?
-
-What does this look like for a basic tide station?
+What does this look like for a simple tide station?
 
 What does this look like for a tide station with weather observations?
 
