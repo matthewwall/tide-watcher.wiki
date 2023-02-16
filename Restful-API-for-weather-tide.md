@@ -316,8 +316,6 @@ $ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/
 
 
 
-
-
 ## Manage Observations
 
 An observation is associated with a sensor.
@@ -347,7 +345,7 @@ $ curl -u tide:tide -i --silent -X POST http://localhost:5000/api/v1/sensors/<se
 { "observation_id": "1234567890", ... }
 ```
 
-## Get observation information
+### Get observation information
 ```
 GET /observations/<observation_id>
 ```
@@ -468,7 +466,7 @@ $ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/observations
 { "xxx": "1234567890", ... }
 ```
 
-## Modify station information
+### Add data to one or more observations
 ```
 PUT /values
 ```
@@ -492,25 +490,36 @@ $ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
 { "xxx": "1234567890", ... }
 ```
 
+### Read current and historical values
 
-
-
-
-
-
-
-### read current and historical data
-
-Get values for a station, sensor, or observation.  Use the query string to select time ranges.  If nothing specified, return set of current values.
+Get values for a station, sensor, or observation.  Use the query to select a time range.  If no time range specified, return set of current values.
 ```
 GET /stations/<station_id>/values
 GET /sensors/<sensor_id>/values
 GET /observations/<observation_id>/values
-return:
-  - 401
-  - 404
-  - 200 [{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }, { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
 ```
+
+**Parameters**
+| *Name* | *Type* | *Description* |
+|:---|:---|:---|
+| station_id | string | |
+| sensor_id | string | |
+| observation_id | string | |
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+| 404 | Not found |
+
+**Examples**
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/
+
+{ [{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }, { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
+```
+
 
 ## Authentication/Authorization
 
