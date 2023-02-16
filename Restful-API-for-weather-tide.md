@@ -15,6 +15,16 @@ A location specifies where an object is located.
 * altitude - measured relative to a datum, can refer to an observation if the station is mobile
 * altitude_datum - reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88
 
+Valid combinations of these parameters include:
+
+* altitude
+* altitude, datum
+* latitude, longitude
+* latitude, longitude, altitude
+* latitude, longitude, altitude, datum
+
+If no datum is specified, then the altitude is relative to sea level.
+
 ### station
 
 A station is composed of zero or more sensors.  Each station is described by its properties.  A station does not have to be in a fixed location; stations may move over time.
