@@ -107,9 +107,9 @@ POST /stations
 |:---|:---|:---|
 | name | string | |
 | description | string | |
-| latitude | float | decimal degrees, can refer to an observation if the station is mobile |
-| longitude | float | decimal degrees, can refer to an observation if the station is mobile |
-| altitude | float | measured relative to a datum, can refer to an observation if the station is mobile |
+| latitude | float | decimal degrees, can refer to an observation |
+| longitude | float | decimal degrees, can refer to an observation |
+| altitude | float | measured relative to a datum, can refer to an observation |
 | altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
@@ -124,7 +124,7 @@ $ curl -u tide:tide -i --silent -X POST -H Content-type:application/json -d \
 >  '{...}' \
 >  'http://localhost:5000/api/v1/stations'
 
-{ "station_id": "1234567890", ... }
+{ "station_id": "S12345", ... }
 ```
 
 ### Get station information
@@ -141,9 +141,9 @@ GET /stations/<station_id>
 
 **Examples**
 ```shell
-$ curl -i --silent -X GET http://localhost:5000/api/v1/stations/1234567890
+$ curl -i --silent -X GET http://localhost:5000/api/v1/stations/S12345
 
-{ "station_id": "1234567890", ... }
+{ "station_id": "S12345", ... }
 ```
 
 ### Modify station information
@@ -156,9 +156,9 @@ PUT /stations/<station_id>
 |:---|:---|:---|
 | name | string | |
 | description | string | |
-| latitude | float | decimal degrees, can refer to an observation if the station is mobile |
-| longitude | float | decimal degrees, can refer to an observation if the station is mobile |
-| altitude | float | measured relative to a datum, can refer to an observation if the station is mobile |
+| latitude | float | decimal degrees, can refer to an observation |
+| longitude | float | decimal degrees, can refer to an observation |
+| altitude | float | measured relative to a datum, can refer to an observation |
 | altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
@@ -172,9 +172,9 @@ PUT /stations/<station_id>
 ```shell
 $ curl -u tide:tide -i --silent -X PUT -H Content-type:application/json -d \
 >  '{...}' \
->  'http://localhost:5000/api/v1/stations'
+>  'http://localhost:5000/api/v1/stations/S12345'
 
-{ "station_id": "1234567890", ... }
+{ "station_id": "S12345", ... }
 ```
 
 ### Delete a station
@@ -191,9 +191,9 @@ DELETE /stations/<station_id>
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/1234567890
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/S12345
 
-[{ "station_id": "1234567890" }]
+[{ "station_id": "S12345" }]
 ```
 
 
@@ -210,6 +210,10 @@ POST /stations/<station_id>/sensors
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
 | station_id | string | |
+| latitude | float | decimal degrees, can refer to an observation |
+| longitude | float | decimal degrees, can refer to an observation |
+| altitude | float | measured relative to a datum, can refer to an observation |
+| altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 | *Status* | *Meaning* |
@@ -220,9 +224,11 @@ POST /stations/<station_id>/sensors
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X POST http://localhost:5000/api/v1/stations/1234567890/sensors
+$ curl -u tide:tide -i --silent -X POST -H Content-type:application/json -d \
+>  '{...}' \
+>  'http://localhost:5000/api/v1/stations/S12345/sensors'
 
-{ "station_id": "1234567890", ... }
+{ "station_id": "s12345", ... }
 ```
 
 ### Get sensor information
@@ -244,9 +250,9 @@ GET /sensors/<sensor_id>
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/sensors/1234567890
+$ curl -i --silent -X GET http://localhost:5000/api/v1/sensors/s12345
 
-{ "sensor_id": "1234567890", ... }
+{ "sensor_id": "s12345", ... }
 ```
 
 ### Modify sensor information
@@ -258,6 +264,10 @@ PUT /sensors/<sensor_id>
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
 | sensor_id | string | |
+| latitude | float | decimal degrees, can refer to an observation |
+| longitude | float | decimal degrees, can refer to an observation |
+| altitude | float | measured relative to a datum, can refer to an observation |
+| altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 | *Status* | *Meaning* |
@@ -268,9 +278,11 @@ PUT /sensors/<sensor_id>
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/sensors/1234567890
+$ curl -u tide:tide -i --silent -X PUT -H Content-type:application/json -d \
+>  '{...}' \
+>  'http://localhost:5000/api/v1/sensors/s12345'
 
-{ "sensor_id": "1234567890", ... }
+{ "sensor_id": "s12345", ... }
 ```
 
 ### Delete a sensor
@@ -292,9 +304,9 @@ DELETE /sensors/<sensor_id>
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/sensors/01234567890
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/sensors/s12345
 
-{ "sensor_id": "1234567890", ... }
+{ "sensor_id": "s12345", ... }
 ```
 
 ### Delete all sensors for a station
@@ -316,9 +328,9 @@ DELETE /stations/<station_id>/sensors
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/1234567890/sensors
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/S12345/sensors
 
-{ "station_id": "1234567890", ... }
+{ "station_id": "S12345", ... }
 ```
 
 
@@ -337,6 +349,10 @@ POST /sensors/<sensor_id>/observations
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
 | sensor_id | string | |
+| latitude | float | decimal degrees, can refer to an observation |
+| longitude | float | decimal degrees, can refer to an observation |
+| altitude | float | measured relative to a datum, can refer to an observation |
+| altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 | *Status* | *Meaning* |
@@ -348,8 +364,10 @@ POST /sensors/<sensor_id>/observations
 **Examples**
 ```shell
 $ curl -u tide:tide -i --silent -X POST http://localhost:5000/api/v1/sensors/<sensor_id>/observations
+>  '{...}' \
+>  'http://localhost:5000/api/v1/sensors/s12345/observations'
 
-{ "observation_id": "1234567890", ... }
+{ "observation_id": "o12345", ... }
 ```
 
 ### Get observation information
@@ -371,9 +389,9 @@ GET /observations/<observation_id>
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observation/<observation_id>
+$ curl -i --silent -X GET http://localhost:5000/api/v1/observations/o12345
 
-{ "observation_id": "1234567890", ... }
+{ "observation_id": "o12345", ... }
 ```
 
 ### Modify observation information
@@ -385,6 +403,10 @@ PUT /observations/<observation_id>
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
 | observation_id | string | |
+| latitude | float | decimal degrees, can refer to an observation |
+| longitude | float | decimal degrees, can refer to an observation |
+| altitude | float | measured relative to a datum, can refer to an observation |
+| altitude_datum | string | reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88 |
 
 **Response code**
 | *Status* | *Meaning* |
@@ -395,9 +417,11 @@ PUT /observations/<observation_id>
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/<observation_id>
+$ curl -u tide:tide -i --silent -X PUT -H Content-type:application/json -d \
+>  '{...}' \
+>  'http://localhost:5000/api/v1/observations/o12345'
 
-{ "observation_id": "1234567890", ... }
+{ "observation_id": "o12345", ... }
 ```
 
 ### Delete an observation
@@ -419,9 +443,9 @@ DELETE /observations/<observation_id>
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/observations/<observation_id>
+$ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/observations/o12345
 
-{ "observation_id": "1234567890", ... }
+{ "observation_id": "o12345", ... }
 ```
 
 ### Delete all observations for a sensor
