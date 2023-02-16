@@ -579,6 +579,7 @@ YYYYmmdd[HHMMSS[.fff]]
 Get the latest value for an observation:
 ```shell
 $ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345
+
 { "observation_id": [ (t1,v1) ] }
 ```
 Get data for an observation for a specified time range:
