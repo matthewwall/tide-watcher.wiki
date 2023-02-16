@@ -587,11 +587,13 @@ $ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations
 
 { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
 ```
+Get latest values for all observations from specified station:
 ```shell
 $ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345
 
 { [{ "observation_id": [ (t1,v1) ] }, { "observation_id": [ (t1,v1) ] }
 ```
+Get data from all observations for past 8 hours from specified station:
 ```shell
 $ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345?start=8h
 
