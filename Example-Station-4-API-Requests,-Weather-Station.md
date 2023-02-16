@@ -36,10 +36,11 @@
     {
         "name": "Wind",
         "description": "Wind speed and direction sensor",
-        "station_type": "Wind Speed and Direction",
-        "station_manufacturer": "Davis Instruments",
-        "station_model": "Vantage Pro II"
+        "sensor_type": "Wind Speed and Direction",
+        "sensor_manufacturer": "Davis Instruments",
+        "sensor_model": "Vantage Wind Sensor"
         "firmware_version": "1.23.45",
+        "parent_station_name": "a3035a58-f536-4124-9851-045d2bfa732",
         "altitude": 8.3,
         "vertical_benchmark": "NAVD88",
         "measurements": [
