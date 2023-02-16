@@ -10,9 +10,11 @@ Each component has attributes, some of which are required, some of which are opt
 
 A location specifies where an object is located.
 
-* latitude - decimal degrees, can refer to an observation if the station is mobile
-* longitude - decimal degrees, can refer to an observation if the station is mobile
-* altitude - measured relative to a datum, can refer to an observation if the station is mobile
+Attributes include:
+
+* latitude - decimal degrees, can refer to an observation
+* longitude - decimal degrees, can refer to an observation
+* altitude - measured relative to a datum, can refer to an observation
 * altitude_datum - reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88
 
 Valid combinations of these parameters include:
@@ -31,9 +33,9 @@ A station is composed of zero or more sensors.  Each station is described by its
 
 Attributes include:
 * identifier - unique identifier, assigned by the server when the station is created
-* name
-* description
-* location
+* name (optional)
+* description (optional)
+* location (optional)
 * sensor_list - list of sensor identifiers for the sensors associated with this station
 
 ### sensor
@@ -42,8 +44,8 @@ A sensor is a collection of zero or more observations.  A sensor may be moved fr
 
 Attributes include:
 * identifier - unique identifier, assigned when the sensor is created
-* name
-* description
+* name (optional)
+* description (optional)
 * location (optional)
 * observation_list - list of observations provided by this sensor
 
@@ -59,10 +61,11 @@ An observation represents a single metric.  Each observation has units.  An obse
 
 Attributes include:
 * identifier - unique identifier, assigned when the observation is created
-* name
-* description
-* units
-* location
+* name (optional)
+* description (optional)
+* units (optional)
+* location (optional)
+* values - timeseries data consisting of an array of timestamp-measurement pairs
 
 Examples: 
 * `water_temperature` measured in degree Celsius at 1 meter below the station elevation
@@ -82,7 +85,7 @@ A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit syst
 
 ### location
 
-A `location` is used to characterize an observation that is relative.  An observation may define its own location.  If no location is specified for an observation, then the location for the sensor is used.  If the sensor does not define a location, then the station location will be used.
+A `location` is used to characterize an observation that is relative.  Each object (station, sensor, observation) may define its own location.  If an object does not include a location, then the location of that object is inherited from that object's parent.  For example, if no location is specified for an observation, then the location for the sensor is used.  If the sensor does not define a location, then the station location will be used.
 
 ### time
 
@@ -175,6 +178,7 @@ PUT /stations/<station_id>
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
+| 400 | Bad Request |
 | 401 | Unauthorized |
 | 404 | Station not found |
 
@@ -283,6 +287,7 @@ PUT /sensors/<sensor_id>
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
+| 400 | Bad Request |
 | 401 | Unauthorized |
 | 404 | Sensor not found |
 
@@ -422,6 +427,7 @@ PUT /observations/<observation_id>
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
+| 400 | Bad Request |
 | 401 | Unauthorized |
 | 404 | Observation not found |
 
@@ -497,6 +503,7 @@ PUT /observations/<observation_id>/values
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
+| 400 | Bad Request |
 | 401 | Unauthorized |
 | 404 | Observation not found |
 
@@ -521,8 +528,8 @@ PUT /values
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
-| 401 | Unauthorized |
 | 400 | Bad Request |
+| 401 | Unauthorized |
 
 **Examples**
 ```shell
@@ -539,6 +546,10 @@ GET /stations/<station_id>/values
 GET /sensors/<sensor_id>/values
 GET /observations/<observation_id>/values
 ```
+Query string:
+```
+[?start=YYYYmmdd[HHMMSS[.fff]][&end=YYYYmmdd[HHMMSS[.fff]]]
+```
 
 **Parameters**
 | *Name* | *Type* | *Description* |
@@ -546,6 +557,8 @@ GET /observations/<observation_id>/values
 | station_id | string | |
 | sensor_id | string | |
 | observation_id | string | |
+| start | string | YYYYmmdd[HHMMSS[.fff] |
+| end | string | YYYYmmdd[HHMMSS[.fff] |
 
 **Response code**
 | *Status* | *Meaning* |
@@ -556,9 +569,19 @@ GET /observations/<observation_id>/values
 
 **Examples**
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345?start=YYYYmmddHHMMSS&end=YYYYmmddHHMMSS
 
-{ [{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }, { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
+{ "observation_id": v1 }
+```
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345
+
+{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
+```
+```shell
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345
+
+{ [{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }, { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }] }
 ```
 
 
