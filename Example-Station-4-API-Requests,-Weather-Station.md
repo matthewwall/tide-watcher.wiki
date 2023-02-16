@@ -30,7 +30,7 @@
         )}
 
 ## Create Sensors
-Type: POST
+    Type: POST
     Endpoint: example.com/api/v1.0/sensors
     json payload:  
     {
