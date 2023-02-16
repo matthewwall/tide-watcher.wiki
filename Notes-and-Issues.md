@@ -4,3 +4,5 @@
 
 3. Does a station update with a list of sensors append those sensors to the stations existing list of sensors or does it replace the current list?
 
+4. Are measurements and observations distinct terms/objects or are we mixing those terms together.  I believe what we want is are stations, sensors, and measurements and then a separate object for observations that are the time-stamped values of station, sensor, or measurement quantities.  For example, a station might have three sensors [weather station, tide level sensor, camera] and the weather station sensor has multiple quantities it can measure [wind speed, wind direction, temperature, etc].  All of these items are set up in advance by the station owner.  Then the station transmits time-based observations of the various station, sensor, or measurement quantities.  Do we have more discreet levels than we need?  Can we just get by with Stations and Sensors and then observations of their quantities?  One definition of measurements is a set of values that are typically observed at the same time (with the same time stamp in a single observation message).
+
