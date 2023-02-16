@@ -7,8 +7,8 @@
     {
         "name": "Belfast City Dock Tide Gauge",
         "description": "Custom-built tide gauge with Maxbotix ultrasonic sensor",
-        "latitude": 44.4259,
-        "longitude": -69.0064,
+        "latitude": 44.42902498333141,
+        "longitude": -69.00405461184069,
         "altitude": 3.2,
         "vertical_benchmark": "NAVD88",
         "vertical_datum_offset": -5,
