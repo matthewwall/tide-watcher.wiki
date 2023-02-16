@@ -6,27 +6,6 @@ The primary goal is to provide a destination for data from environmental monitor
 
 Each component has attributes, some of which are required, some of which are optional, depending on the component.
 
-### location
-
-A location specifies where an object is located.
-
-Attributes include:
-
-* latitude - decimal degrees, can refer to an observation
-* longitude - decimal degrees, can refer to an observation
-* altitude - measured relative to a datum, can refer to an observation
-* altitude_datum - reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88
-
-Valid combinations of these parameters include:
-
-* altitude
-* altitude, datum
-* latitude, longitude
-* latitude, longitude, altitude
-* latitude, longitude, altitude, datum
-
-If no datum is specified, then the altitude is relative to sea level.
-
 ### station
 
 A station is composed of zero or more sensors.  Each station is described by its properties.  A station does not have to be in a fixed location; stations may move over time.
@@ -85,11 +64,32 @@ A `unit_system` consists of a set of `units`.  For example, a `METRIC` unit syst
 
 ### location
 
-A `location` is used to characterize an observation that is relative.  Each object (station, sensor, observation) may define its own location.  If an object does not include a location, then the location of that object is inherited from that object's parent.  For example, if no location is specified for an observation, then the location for the sensor is used.  If the sensor does not define a location, then the station location will be used.
+A location specifies where an object is located.  It may be used to characterize an observation that is relative.  Each object (station, sensor, observation) may define its own location.  If an object does not include a location, then the location of that object is inherited from that object's parent.  For example, if no location is specified for an observation, then the location for the sensor is used.  If the sensor does not define a location, then the station location will be used.
+
+Attributes for a location include:
+
+* latitude - decimal degrees, can refer to an observation
+* longitude - decimal degrees, can refer to an observation
+* altitude - measured relative to a datum, can refer to an observation
+* altitude_datum - reference datum for the altitude, e.g., MSL (mean sea level) or NAVD88
+
+Valid combinations of these parameters include:
+
+* altitude
+* altitude, datum
+* latitude, longitude
+* latitude, longitude, altitude
+* latitude, longitude, altitude, datum
+
+If no datum is specified, then the altitude is relative to sea level.
 
 ### time
 
 Timestamps are stored as UTC values.
+
+### identifier
+
+The identifier for each object is a UUID.  In contexts where a UUID is required, a string shorter than a full UUID may be provided, in which case an attempt will be made to match that string to the last characters of the UUIDs in the system.
 
 ## Endpoints
 
