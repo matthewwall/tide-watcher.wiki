@@ -8,3 +8,5 @@
 
 5. Can multiple sensors be created with a single post to api/v1/sensors.  If so can you designate a single parent station or do you need to designate the parent of each sensor.
 
+6. Should we assume there are _accounts_ that own one or more stations and that there's some form of public key, token, or equivalent that's transmitted with each observation.  If so, we could reduce the size of the observation packets by using that key along with shorter unique-for-each-account station names to uniquely identify the source of the observation, rather than having each observation include both a large key/token and a large station UUID.  Alternately the station UUID could be used for authorization key/token give that it's very difficult to guess?
+
