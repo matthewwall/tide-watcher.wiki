@@ -35,7 +35,26 @@ The LoRa physical layer is characterized by several parameters:
 
 ## Devices
 
+## Vendors
+
+There are many manufacturers and vendors of LoRa equipment.
+
+* [www.rakwireless.com](http://www.rakwireless.com/)
+* [www.seeedstudio.com](http://www.seeedstudio.com/)
+* [www.dragino.com](http://www.dragino.com/)
+* [www.multitech.com](http://www.multitech.com/)
+* [www.lairdconnect.com](http://www.lairdconnect.com/)
+* [www.tektelic.com](http://tektelic.com)
+
+Resellers include:
+
+adafruit
+digikey
+connectedthings.store
+
 ## References
+
+https://github.com/Lora-net
 
 https://lora-developers.semtech.com/documentation/tech-papers-and-guides/lora-and-lorawan/
 
