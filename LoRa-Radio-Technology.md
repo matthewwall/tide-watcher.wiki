@@ -48,9 +48,9 @@ There are many manufacturers and vendors of LoRa equipment.
 
 Resellers include:
 
-adafruit
-digikey
-connectedthings.store
+* adafruit
+* digikey
+* connectedthings.store
 
 ## References
 
