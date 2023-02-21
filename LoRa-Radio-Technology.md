@@ -35,4 +35,15 @@ The LoRa physical layer is characterized by several parameters:
 
 ## Devices
 
+## References
+
+https://lora-developers.semtech.com/documentation/tech-papers-and-guides/lora-and-lorawan/
+
+https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/
+
+https://lora-alliance.org/
+
+https://en.wikipedia.org/wiki/LoRa
+
+https://www.sigfox.com/
 
