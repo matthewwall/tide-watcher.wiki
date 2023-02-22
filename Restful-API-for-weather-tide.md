@@ -237,6 +237,7 @@ Each sensor is associated with a station, so a station identifier must be specif
 ### Create a sensor
 ```
 POST /stations/<station_id>/sensors
+POST /sensors
 ```
 
 **Parameters**
@@ -397,6 +398,7 @@ An observation is associated with a sensor.
 ### Create an observation
 ```
 POST /sensors/<sensor_id>/observations
+POST /observations
 ```
 
 **Parameters**
