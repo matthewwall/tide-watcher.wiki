@@ -129,6 +129,7 @@ POST /stations
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
+| 400 | Bad Request |
 | 401 | Unauthorized |
 
 **Examples**
@@ -253,6 +254,7 @@ POST /sensors
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
+| 400 | Bad Request |
 | 401 | Unauthorized |
 | 404 | Station not found |
 
@@ -414,6 +416,7 @@ POST /observations
 | *Status* | *Meaning* |
 |:---|:---|
 | 200 | Success |
+| 400 | Bad Request |
 | 401 | Unauthorized |
 | 404 | Sensor not found |
 
@@ -549,40 +552,16 @@ $ curl -i --silent -X GET http://localhost:5000/api/v1/sensors/s12345/observatio
 { [ "o12345", ... ] }
 ```
 
-### Add data to a single observation
-```
-PUT /observations/<observation_id>/values
-```
-
-**Parameters**
-| *Name* | *Type* | *Description* |
-|:---|:---|:---|
-| observation_id | string | |
-| values | string | |
-
-**Response code**
-| *Status* | *Meaning* |
-|:---|:---|
-| 200 | Success |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 404 | Observation not found |
-
-**Examples**
-```shell
-$ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/observations/<observation_id>/values
-
-{ "xxx": "1234567890", ... }
-```
-
 ### Add data to one or more observations
 ```
+PUT /observations/<observation_id>/values
 PUT /values
 ```
 
 **Parameters**
 | *Name* | *Type* | *Description* |
 |:---|:---|:---|
+| observation_id | string | |
 | values | string | |
 
 **Response code**
