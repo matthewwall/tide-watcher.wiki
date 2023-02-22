@@ -210,6 +210,25 @@ $ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/
 [{ "station_id": "S12345" }]
 ```
 
+### Get station list
+
+Get the list of identifiers for all stations for which the user is authorized.
+```
+GET /stations
+```
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+
+**Examples**
+```shell
+$ curl -i --silent -X GET http://localhost:5000/api/v1/stations
+
+{ [ "S12345", ... ] }
+```
 
 ## Manage Sensors
 
@@ -346,6 +365,26 @@ DELETE /stations/<station_id>/sensors
 $ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/stations/S12345/sensors
 
 { "station_id": "S12345", ... }
+```
+
+### Get sensor list
+
+Get the list of identifiers for all sensors associated with the station.
+```
+GET /stations/<station_id>/sensors
+```
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+
+**Examples**
+```shell
+$ curl -i --silent -X GET http://localhost:5000/api/v1/stations/S12345/sensors
+
+{ [ "s12345", ... ] }
 ```
 
 
@@ -486,6 +525,26 @@ DELETE /sensors/<sensor_id>/observations
 $ curl -u tide:tide -i --silent -X DELETE http://localhost:5000/api/v1/sensor/<sensor_id>/observations
 
 { "observation_id": "1234567890", ... }
+```
+
+### Get observation list
+
+Get the list of identifiers for all observations for the sensor.
+```
+GET /sensors/<sensor_id>/observations
+```
+
+**Response code**
+| *Status* | *Meaning* |
+|:---|:---|
+| 200 | Success |
+| 401 | Unauthorized |
+
+**Examples**
+```shell
+$ curl -i --silent -X GET http://localhost:5000/api/v1/sensors/s12345/observations
+
+{ [ "o12345", ... ] }
 ```
 
 ### Add data to a single observation
