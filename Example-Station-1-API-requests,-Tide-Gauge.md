@@ -56,7 +56,7 @@
         }
     }
 
-##### **Question: ** _Does a sensor that only has one observation need to have that as its listed observation or does it suffice to just use the sensor name when posting that measurement?_
+##### Question: _Does a sensor that only has one observation need to have that as its listed observation or does it suffice to just use the sensor name when posting that measurement?_
 
 
 ### Response
@@ -88,7 +88,7 @@ json payload:
      "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
 ]
 ```
-##### **Question**: _how to include the battery voltage and internal temperature in the above measurement?_
+##### Question: _How to include the battery voltage and internal temperature in the above measurement?_
 
 
 use the UUID for the sensor, single line
