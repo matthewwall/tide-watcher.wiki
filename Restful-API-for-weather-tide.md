@@ -83,6 +83,8 @@ Valid combinations of these parameters include:
 
 If no datum is specified, then the altitude is relative to sea level.
 
+The `latitude`, `longitude`, and `altitude` attributes of a location can be either a floating point number or a string.  If a number, then that is the value of that attribute.  If a string, then it is treated as a UUID, and the latest value of the observation with that UUID is the value for that attribute.
+
 ### time
 
 Timestamps are stored as UTC values.
