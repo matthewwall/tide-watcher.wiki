@@ -16,9 +16,9 @@
         "sensors": {
             "waterTemps": {
                 "description": "Water Temperature at Multiple Depths",
-                "unit": "celcuis",
+                "unit": "Celsius",
                 "value type": "float",
-                "measurements": {
+                "observations": {
                     "wT0m": {
                         "description": "water temperature at surface",
                         "depth": 0
@@ -61,17 +61,17 @@
 
 
 
-### Sample Observation
+### Sample Measurements
     Type: POST
-    Endpoint: example.com/tideAPI/observations
+    Endpoint: example.com/tideAPI/measurements
     json payload:
     [
         "WaterTemps,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
     ]
 
-### Sample Batch Observations
+### Sample Batch Measurements
     Type: POST
-    Endpoint: example.com/tideAPI/observations
+    Endpoint: example.com/tideAPI/measurements
     json payload:
 
     [
@@ -79,9 +79,9 @@
          WaterTemps,uuid=de09999e-947f-4d4a-8f20-0f8fc38fd001 wT0m=8.2,wT2m=7.2,wT4m=7.0 1556813561120000000 "
     ]
 
-### Alternate Batch Observations
+### Alternate Batch Measurements
     Type: POST
-    Endpoint: example.com/tideAPI/observations
+    Endpoint: example.com/tideAPI/measurements
     json payload:
 
     {
