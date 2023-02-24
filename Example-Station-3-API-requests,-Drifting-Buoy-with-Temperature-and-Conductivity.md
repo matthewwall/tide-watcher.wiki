@@ -14,7 +14,7 @@
         "sensors": {
             "waterTpCdt": {
                 "description": "Water Temperature at a fixed depth",
-                "measurements": {
+                "observations": {
                     "wT30cm": {
                         "description": "water temperature at 30cm depth",
                         "units": "Celsius",
@@ -32,7 +32,7 @@
             "location": {
                 "description": "GPS Location",
                 "decimalDegrees"
-                "measurements": {
+                "observations": {
                     "lat": {
                         "description": "latitude",
                         "value_type": "float"
@@ -102,7 +102,7 @@
                         "name": "BfstMeDft772.vbat"},
                     ],
                 ],
-        "measurements":
+        "observations":
                 [
                     [
                         {"uuid": "de09999e-947f-4d4a-8f20-0f8fc38fd001",  
