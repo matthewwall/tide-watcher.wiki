@@ -43,7 +43,7 @@
         "parent_station_name": "a3035a58-f536-4124-9851-045d2bfa732",
         "altitude": 8.3,
         "vertical_benchmark": "NAVD88",
-        "measurements": [
+        "observations": [
          [
              {
                  "name": "ws",
@@ -62,12 +62,12 @@
     }
 
   
-### Sample Observation
+### Sample Measurements
 
 comma-delimited
 ```
 Type: POST
-Endpoint: example.com/api/v1.0/observations
+Endpoint: example.com/api/v1.0/measurements
 json payload:
 [
     "Wind, station=a3035a58-f536-4124-9851-045d2b8eb20d ws=6.4,wd=175 1556813561098000000"
@@ -77,7 +77,7 @@ json payload:
 dot-delimited
 ```
 Type: POST
-Endpoint: example.com/api/v1.0/observations
+Endpoint: example.com/api/v1.0/measurements
 json payload:
 [
      "a3035a58-f536-4124-9851-045d2b8eb20d.Wind ws=6.4,wd=175 1556813561098000000"
