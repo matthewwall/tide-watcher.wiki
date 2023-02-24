@@ -573,21 +573,21 @@ PUT /values
 
 **Examples**
 
-# Send a single value
+Send a single value
 ```shell
 $ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
 
 { "observation_id": "(ssssss, 1234567890)" }
 ```
 
-# Send a single value, let the server attach the timestamp
+Send a single value, let the server attach the timestamp
 ```shell
 $ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
 
 { "observation_id": "1234567890", ... }
 ```
 
-# Send three values from a single sensor
+Send three values from a single sensor
 ```shell
 $ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
 
