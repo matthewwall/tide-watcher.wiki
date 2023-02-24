@@ -572,10 +572,26 @@ PUT /values
 | 401 | Unauthorized |
 
 **Examples**
+
+# Send a single value
 ```shell
 $ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
 
-{ "xxx": "1234567890", ... }
+{ "observation_id": "(ssssss, 1234567890)" }
+```
+
+# Send a single value, let the server attach the timestamp
+```shell
+$ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
+
+{ "observation_id": "1234567890", ... }
+```
+
+# Send three values from a single sensor
+```shell
+$ curl -u tide:tide -i --silent -X PUT http://localhost:5000/api/v1/values
+
+{ "id1": "(ssssss, 1234567890)", "id2": "(ssssss 1234567890)", "id3": "(ssssss, 1234567890)" }
 ```
 
 ### Read current and historical values
