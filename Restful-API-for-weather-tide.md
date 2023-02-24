@@ -619,25 +619,25 @@ YYYYmmdd[HHMMSS[.fff]]
 
 Get the latest value for an observation:
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345/values
 
 { "observation_id": [ (t1,v1) ] }
 ```
 Get data for an observation for a specified time range:
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345?start=YYYYmmddHHMMSS&end=YYYYmmddHHMMSS
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/observations/o12345/values?start=YYYYmmddHHMMSS&end=YYYYmmddHHMMSS
 
 { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }
 ```
 Get latest values for all observations from specified station:
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/stations/S12345/values
 
 { [{ "observation_id": [ (t1,v1) ] }, { "observation_id": [ (t1,v1) ] }
 ```
 Get data from all observations for past 8 hours from specified station:
 ```shell
-$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345?start=8h
+$ curl -u tide:tide -i --silent -X GET http://localhost:5000/api/v1/station/S12345/values?start=8h
 
 { [{ "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }, { "observation_id": [ (t1,v1), (t2,v2), (t3,v3), ...] }] }
 ```
