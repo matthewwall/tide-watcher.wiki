@@ -72,7 +72,7 @@
 comma-delimited
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 [
     "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
@@ -82,7 +82,7 @@ json payload:
 dot-delimited
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 [
      "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
@@ -94,7 +94,7 @@ json payload:
 use the UUID for the sensor, single line
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 [
     "a3035a58-f536-4124-9851-045d2b8exxxx mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
@@ -104,7 +104,7 @@ json payload:
 use the UUID for the sensor, multiple lines
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 [
     "a3035a58-f536-4124-9851-045d2b8exxxx mnLv=3.520 1556813561098000000"
@@ -116,7 +116,7 @@ json payload:
 fully qualified using station UUID
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 [
      "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel mnLv=3.520 1556813561098000000"
@@ -126,17 +126,17 @@ json payload:
 fully qualified using names
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 [
      "bouy436.WaterLevel mnLv=3.520 1556813561098000000"
 ]
 ```
 
-### Sample Batch Observations
+### Sample Batch Measurements
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 [
     "WaterLevel,station=a3035a58-f536-4124-9851-045d2b8eb20d mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000",
@@ -147,7 +147,7 @@ json payload:
 Fully-qualified by name:
 ```
 Type: POST
-Endpoint: example.com/tideAPI/observations
+Endpoint: example.com/tideAPI/measurements
 json payload:
 {
     "values" : [
