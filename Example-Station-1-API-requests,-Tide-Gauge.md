@@ -4,59 +4,53 @@
     Type: POST
     Endpoint: example.com/tideAPI/stations
     json payload:  
-    {
-        "name": "Belfast City Dock Tide Gauge",
-        "description": "Custom-built tide gauge with Maxbotix ultrasonic sensor",
-        "latitude": 44.42902498333141,
-        "longitude": -69.00405461184069,
-        "altitude": 3.2,
-        "vertical_benchmark": "NAVD88",
-        "vertical_datum_offset": -5,
-        "vertical_datum_offset_unit": "meter",
-        "firmware_version": "1.2.1",
-        "stationary": true,
-        "sensors": {
-            "waterLev": {
-                "description": "Ultrasonic Water Level Height",
-                "unit": "meter",
-                "value type": "float",
-                "observations": {
-                    "mnLv": {
-                        "description": "mean water level"
-                    },
-                    "sdLv": {
-                        "description": "mean water level"
-                    },
-                    "nOut": {
-                        "description": "number of outiers",
-                        "value_type": "integer"
-                    }
+{
+    "name": "Belfast City Dock Tide Gauge",
+    "description": "Custom-built tide gauge with Maxbotix ultrasonic sensor",
+    "latitude": 44.42902498333141,
+    "longitude": -69.00405461184069,
+    "altitude": 3.2,
+    "vertical_benchmark": "NAVD88",
+    "vertical_datum_offset": -5,
+    "vertical_datum_offset_unit": "meter",
+    "firmware_version": "1.2.1",
+    "stationary": true,
+    "sensors": [
+        {
+            "name": "WaterLevel",
+            "description": "Ultrasonic Water Level Height",
+            "unit": "meter",
+            "value type": "float",
+            "observations": [
+                {
+                    "name": "mnLv",
+                    "description": "mean water level"
+                },
+                {
+                    "name": "sdLv",
+                    "description": "mean water level"
+                },
+                {
+                    "name": "nOut",
+                    "description": "number of outiers",
+                    "value_type": "integer"
+                },
+                {
+                    "name": "vbat",
+                    "description": "Battery Voltage",
+                    "unit": "volts",
+                    "value_type": "float",
+                },
+                {
+                    "name": "iTmp",
+                    "description": "Internal Temperature",
+                    "unit": "celsius",
+                    "value_type": "float",
                 }
-            },
-            "vbat": {
-                "description": "Battery Voltage",
-                "unit": "volts",
-                "value_type": "float",
-                "observations": {
-                    "vb1": {
-                        "description": "battery voltage"
-                    },
-                },
-            },
-            "iTmp": {
-                "description": "Internal Temperature",
-                "unit": "celsius",
-                "value_type": "float",
-                "observations": {
-                    "it1": {
-                        "description": "station internal temperature"
-                    },
-                },
-            }
+            ]
         }
-    }
-
-##### Question: _Does a sensor that only has one observation need to have that as its listed observation or does it suffice to just use the sensor name when posting that measurement?_
+    ]
+}
 
 
 ### Response
@@ -88,13 +82,12 @@ json payload:
      "a3035a58-f536-4124-9851-045d2b8eb20d.WaterLevel mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
 ]
 ```
-##### Question: _How to include the battery voltage and internal temperature in the above measurement?_
 
 
 use the UUID for the sensor, single line
 ```
 Type: POST
-Endpoint: example.com/tideAPI/measurements
+Endpoint: example.com/tideAPI/
 json payload:
 [
     "a3035a58-f536-4124-9851-045d2b8exxxx mnLv=3.520,sdLv=0.052,nOut=17 1556813561098000000"
