@@ -6,67 +6,67 @@
     json payload:
 
     {
-    "name": "BelfastKelpForestTemperatures",
-    "description": "Tethered Water Temperatures at Multiple Depths at the Belfast Kelp Forest Project",
-    "latitude": 44.4260,
-    "longitude": -69.0065,
-    "vertical_benchmark": "WaterSurfaceLevel",
-    "firmware_version": "0.2.1",
-    "stationary": true,
-    "sensors": [
-        {
-            "name": "waterTemps",
-            "description": "Water Temperature at Multiple Depths",
-            "unit": "Celsius",
-            "value type": "float",
-            "observations": [
-                {
-                    "name": "wT0m",
-                    "description": "water temperature at surface",
-                    "depth": 0
-                },
-                {
-                    "name": "wT2m",
-                    "description": "water temperature at 2 meters",
-                    "depth": 2
-                },
-                {
-                    "name": "wT4m",
-                    "description": "water temperature at 4 meters",
-                    "depth": "4"
-                },
-                {
-                    "name": "wT6m",
-                    "description": "water temperature at 6 meters",
-                    "depth": "6"
-                }
-            ]
-        },
-        {
-            "name": "vbat",
-            "description": "Battery Voltage",
-            "unit": "volts",
-            "observations":[
-                {
-                    "name": "vb",
-                    "value_type": "float"
-                }
+        "name": "BelfastKelpForestTemperatures",
+        "description": "Tethered Water Temperatures at Multiple Depths at the Belfast Kelp Forest Project",
+        "latitude": 44.4260,
+        "longitude": -69.0065,
+        "vertical_benchmark": "WaterSurfaceLevel",
+        "firmware_version": "0.2.1",
+        "stationary": true,
+        "sensors": [
+            {
+                "name": "waterTemps",
+                "description": "Water Temperature at Multiple Depths",
+                "unit": "Celsius",
+                "value type": "float",
+                "observations": [
+                    {
+                        "name": "wT0m",
+                        "description": "water temperature at surface",
+                        "depth": 0
+                    },
+                    {
+                        "name": "wT2m",
+                        "description": "water temperature at 2 meters",
+                        "depth": 2
+                    },
+                    {
+                        "name": "wT4m",
+                        "description": "water temperature at 4 meters",
+                        "depth": "4"
+                    },
+                    {
+                        "name": "wT6m",
+                        "description": "water temperature at 6 meters",
+                        "depth": "6"
+                    }
+                ]
+            },
+            {
+                "name": "vbat",
+                "description": "Battery Voltage",
+                "unit": "volts",
+                "observations":[
+                    {
+                        "name": "vb",
+                        "value_type": "float"
+                    }
 
-            ],
-        },
-        {
-            "name": "iTmp",
-            "description": "Internal Temperature",
-            "unit": "celsius",
-            "value_type": "float",
-            "observations": [
-                {
-                    "name":"it"
-                }
-            ]
-        }
-    ]
-}
+                ]
+            },
+            {
+                "name": "iTmp",
+                "description": "Internal Temperature",
+                "unit": "celsius",
+                "value_type": "float",
+                "observations": [
+                    {
+                        "name":"it"
+                    }
+                ]
+            }
+        ]
+    }
 
 ### Response
 
