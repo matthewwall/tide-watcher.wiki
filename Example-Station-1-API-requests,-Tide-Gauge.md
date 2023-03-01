@@ -3,54 +3,54 @@
 ## Create Station
     Type: POST
     Endpoint: example.com/tideAPI/stations
-    json payload:  
-{
-    "name": "Belfast City Dock Tide Gauge",
-    "description": "Custom-built tide gauge with Maxbotix ultrasonic sensor",
-    "latitude": 44.42902498333141,
-    "longitude": -69.00405461184069,
-    "altitude": 3.2,
-    "vertical_benchmark": "NAVD88",
-    "vertical_datum_offset": -5,
-    "vertical_datum_offset_unit": "meter",
-    "firmware_version": "1.2.1",
-    "stationary": true,
-    "sensors": [
-        {
-            "name": "WaterLevel",
-            "description": "Ultrasonic Water Level Height",
-            "unit": "meter",
-            "value type": "float",
-            "observations": [
-                {
-                    "name": "mnLv",
-                    "description": "mean water level"
-                },
-                {
-                    "name": "sdLv",
-                    "description": "mean water level"
-                },
-                {
-                    "name": "nOut",
-                    "description": "number of outiers",
-                    "value_type": "integer"
-                },
-                {
-                    "name": "vbat",
-                    "description": "Battery Voltage",
-                    "unit": "volts",
-                    "value_type": "float",
-                },
-                {
-                    "name": "iTmp",
-                    "description": "Internal Temperature",
-                    "unit": "celsius",
-                    "value_type": "float",
-                }
-            ]
-        }
-    ]
-}
+    json payload:
+    {
+        "name": "Belfast City Dock Tide Gauge",
+        "description": "Custom-built tide gauge with Maxbotix ultrasonic sensor",
+        "latitude": 44.42902498333141,
+        "longitude": -69.00405461184069,
+        "altitude": 3.2,
+        "vertical_benchmark": "NAVD88",
+        "vertical_datum_offset": -5,
+        "vertical_datum_offset_unit": "meter",
+        "firmware_version": "1.2.1",
+        "stationary": true,
+        "sensors": [
+            {
+                "name": "WaterLevel",
+                "description": "Ultrasonic Water Level Height",
+                "unit": "meter",
+                "value type": "float",
+                "observations": [
+                    {
+                        "name": "mnLv",
+                        "description": "mean water level"
+                    },
+                    {
+                        "name": "sdLv",
+                        "description": "mean water level"
+                    },
+                    {
+                        "name": "nOut",
+                        "description": "number of outiers",
+                        "value_type": "integer"
+                    },
+                    {
+                        "name": "vbat",
+                        "description": "Battery Voltage",
+                        "unit": "volts",
+                        "value_type": "float",
+                    },
+                    {
+                        "name": "iTmp",
+                        "description": "Internal Temperature",
+                        "unit": "celsius",
+                        "value_type": "float",
+                    }
+                ]
+            }
+        ]
+    }
 
 
 ### Response
