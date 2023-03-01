@@ -11,59 +11,66 @@
         "vertical_benchmark": "WaterSurfaceLevel",
         "firmware_version": "0.2.1",
         "stationary": true,
-        "sensors": {
-            "waterTpCdt": {
+        "sensors": [
+            {
+                "name": "waterTpCdt",
                 "description": "Water Temperature at a fixed depth",
                 "observations": {
                     "wT30cm": {
                         "description": "water temperature at 30cm depth",
-                        "units": "Celsius",
+                        "unit": "Celsius",
                         "depth": 0.3
                     },
                     "cdt25cm": {
                         "description": "water conductivity at 25cm",
-                        "units": "siemens",
+                        "unit": "siemens",
                         "depth": 0.25,
                         "value_type": "float",
                     },
-                 }
+                }
             },
-
-            "location": {
+            {
+                "name": "location",
                 "description": "GPS Location",
-                "decimalDegrees"
-                "observations": {
-                    "lat": {
+                "unit": "decimalDegrees",
+                "observations": [
+                    {
+                        "name": "lat",
                         "description": "latitude",
                         "value_type": "float"
                     },
-                    "lon": {
+                    {
+                        "name": "lon",
                         "description": "longitude",
                         "value_type": "float"
                     },
-                 }
+                ]
             },
-            "vsol": {
+            {
+                "name": "vsol",
                 "description": "Solar Panel Voltage",
                 "unit": "Volts",
                 "value_type": "float"
             },
-            "isol": {
+            {
+                "name": "isol",
                 "description": "Solar Panel Current",
                 "unit": "mA",
                 "value_type": "float"
             },
-            "vbat": {
+            {
+                "name": "vbat",
                 "description": "Battery Voltage",
                 "unit": "Volts",
                 "value_type": "float"
             },
-            "iTmp": {
+            {
+                "name": "iTmp",
                 "description": "Internal Temperature",
                 "unit": "celsius",
                 "value_type": "float"
             }
-        }
+        ]
     }
 
 ### Response
