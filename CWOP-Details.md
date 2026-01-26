@@ -54,7 +54,7 @@ Which is standard Object format with a text of "3.57gh/82cfs" meaning
 gage height and cubic feet per second.
 ```
 
-The ;09428508 is the Station number, next is a datetime of 061713z (6th day of the month at 17:15 UTC time) and 3401.40N/11424.75W is  34 degrees, 01 minutes, 40 seconds North Latitude and 114 degree, 24 minutes, 75 seconds W Longitude.
+The ;09428508 is the Station number, next is a datetime of 061713z (6th day of the month at 17:15 UTC time) and 3401.40N/11424.75W is  34 degrees, 01.40 minutes North Latitude and 114 degree, 24.75 minutes W Longitude.
 
 The simplest approach is, perhaps, to start with the Object format:
 
